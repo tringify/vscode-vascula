@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Publish to Open VSX via trusted publishing alongside Visual Studio Marketplace.
+
 ## 1.0.0
 
 First release.

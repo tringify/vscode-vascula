@@ -37,12 +37,10 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" "dist/vscode-vascula-${version}.vsix" \
             --title "${GITHUB_REF_NAME}" --notes "${notes:-Release ${GITHUB_REF_NAME}}" --verify-tag
 
-  publish:
-    name: Publish to marketplaces
+  publish-marketplace:
+    name: Publish to Visual Studio Marketplace
     needs: release
     runs-on: ubuntu-latest
-    # Both marketplaces trust this workflow (trusted publishing): the job's OIDC token
-    # replaces access tokens.
     permissions:
       id-token: write
       contents: read
@@ -59,5 +57,24 @@ jobs:
           path: dist
       - name: Visual Studio Marketplace
         run: npx @vscode/vsce publish --oidc --packagePath "dist/vscode-vascula-${GITHUB_REF_NAME#v}.vsix"
+
+  publish-open-vsx:
+    name: Publish to Open VSX
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: vsix
+          path: dist
       - name: Open VSX
         run: npx ovsx publish --trusted-publishing --packagePath "dist/vscode-vascula-${GITHUB_REF_NAME#v}.vsix"
