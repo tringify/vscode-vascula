@@ -1,5 +1,5 @@
 {
-  "source": "tringify theme contract, theme-tools v0.1.141",
+  "source": "tringify theme contract, theme-tools v0.1.142",
   "schema_version": 3,
   "setting_types": [
     "blog_category",
@@ -124,7 +124,6 @@
     "routes",
     "search",
     "shop",
-    "shopping",
     "still_thinking",
     "store_reviews",
     "storefront",
@@ -2892,116 +2891,6 @@
             "required": true,
             "schema": {
               "type": "url"
-            }
-          }
-        ]
-      },
-      "pickup_location": {
-        "type": "object",
-        "properties": [
-          {
-            "name": "address_lines",
-            "required": true,
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          {
-            "name": "city",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "country_code",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "hours",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "instructions",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "name",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "phone",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "phone_display",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "nullable": true
-            }
-          },
-          {
-            "name": "ready_in",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "1_hour",
-                "2_hours",
-                "4_hours",
-                "24_hours",
-                "2_4_days"
-              ]
-            }
-          },
-          {
-            "name": "ready_in_label",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "selected",
-            "required": true,
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "stocked_only",
-            "required": true,
-            "schema": {
-              "type": "boolean"
             }
           }
         ]
@@ -7278,51 +7167,6 @@
             "required": true,
             "schema": {
               "type": "boolean"
-            }
-          },
-          {
-            "name": "pickup_availability",
-            "description": "Always empty: every order is delivered.",
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": [
-                  {
-                    "name": "location_id",
-                    "required": true,
-                    "schema": {
-                      "type": "string"
-                    }
-                  },
-                  {
-                    "name": "name",
-                    "required": true,
-                    "schema": {
-                      "type": "string"
-                    }
-                  },
-                  {
-                    "name": "status",
-                    "required": true,
-                    "schema": {
-                      "type": "string",
-                      "enum": [
-                        "in_stock",
-                        "low_stock",
-                        "out_of_stock"
-                      ]
-                    }
-                  },
-                  {
-                    "name": "status_label",
-                    "required": true,
-                    "schema": {
-                      "type": "string"
-                    }
-                  }
-                ]
-              }
             }
           },
           {
@@ -13167,17 +13011,6 @@
               }
             },
             {
-              "name": "mode",
-              "description": "Always delivery.",
-              "schema": {
-                "type": "string",
-                "enum": [
-                  "delivery",
-                  "pickup"
-                ]
-              }
-            },
-            {
               "name": "note",
               "description": "Rich cart only. The shopper's note for the store; empty when none. Set with the cart_note_update action; checkout places it on the order.",
               "schema": {
@@ -13334,14 +13167,6 @@
                     }
                   ]
                 }
-              }
-            },
-            {
-              "name": "pickup_location",
-              "description": "Always null: every order is delivered.",
-              "schema": {
-                "ref": "pickup_location",
-                "nullable": true
               }
             },
             {
@@ -14906,14 +14731,6 @@
                 "type": "object",
                 "properties": [
                   {
-                    "name": "allow_exchanges_portal",
-                    "required": true,
-                    "description": "Always false: Tringify has no exchanges.",
-                    "schema": {
-                      "type": "boolean"
-                    }
-                  },
-                  {
                     "name": "allow_returns_portal",
                     "required": true,
                     "description": "True when the customer can return items of this order for a refund on the Returns portal: the store takes returns, the order's channel allows it, and it is in its return window with an item left to return (not already in a return), or has a return under way.",
@@ -15014,54 +14831,11 @@
                     }
                   },
                   {
-                    "name": "delivery_issue_status",
-                    "required": true,
-                    "description": "Always empty: Tringify doesn't have this any more.",
-                    "schema": {
-                      "type": "string"
-                    }
-                  },
-                  {
                     "name": "delivery_outcome",
                     "required": true,
                     "description": "Set when parcels of the order did not reach the customer: when none did, returned, return_in_progress, lost, damaged or destroyed (the shipment status that says so); when only some did not, partially_returned or partially_undelivered; else empty. fulfillment_status_display then says it in the shopper's language (Returned to sender, Partly returned to sender, Lost…) instead of Fulfilled.",
                     "schema": {
                       "type": "string"
-                    }
-                  },
-                  {
-                    "name": "delivery_url",
-                    "required": true,
-                    "description": "Always null: Tringify doesn't have this any more.",
-                    "schema": {
-                      "type": "url",
-                      "nullable": true
-                    }
-                  },
-                  {
-                    "name": "exchange_shipping_mode",
-                    "required": true,
-                    "description": "Always null: Tringify doesn't have this any more.",
-                    "schema": {
-                      "type": "string",
-                      "nullable": true
-                    }
-                  },
-                  {
-                    "name": "exchange_status",
-                    "required": true,
-                    "description": "Always empty: Tringify doesn't have this any more.",
-                    "schema": {
-                      "type": "string"
-                    }
-                  },
-                  {
-                    "name": "exchanges_url",
-                    "required": true,
-                    "description": "Always null: Tringify doesn't have this any more.",
-                    "schema": {
-                      "type": "url",
-                      "nullable": true
                     }
                   },
                   {
@@ -15133,94 +14907,6 @@
                             "name": "delivered_at_display",
                             "schema": {
                               "type": "string"
-                            }
-                          },
-                          {
-                            "name": "delivery_issue",
-                            "schema": {
-                              "type": "object",
-                              "properties": [
-                                {
-                                  "name": "answer_by",
-                                  "required": true,
-                                  "schema": {
-                                    "type": "timestamp",
-                                    "nullable": true
-                                  }
-                                },
-                                {
-                                  "name": "answer_by_display",
-                                  "required": true,
-                                  "schema": {
-                                    "type": "string"
-                                  }
-                                },
-                                {
-                                  "name": "answer_display",
-                                  "required": true,
-                                  "schema": {
-                                    "type": "string"
-                                  }
-                                },
-                                {
-                                  "name": "choice",
-                                  "required": true,
-                                  "schema": {
-                                    "type": "string"
-                                  }
-                                },
-                                {
-                                  "name": "delivery_url",
-                                  "required": true,
-                                  "schema": {
-                                    "type": "url",
-                                    "nullable": true
-                                  }
-                                },
-                                {
-                                  "name": "forwarding",
-                                  "required": true,
-                                  "schema": {
-                                    "type": "string"
-                                  }
-                                },
-                                {
-                                  "name": "forwarding_display",
-                                  "required": true,
-                                  "schema": {
-                                    "type": "string"
-                                  }
-                                },
-                                {
-                                  "name": "reattempt_on",
-                                  "required": true,
-                                  "schema": {
-                                    "type": "string",
-                                    "nullable": true
-                                  }
-                                },
-                                {
-                                  "name": "reattempt_on_display",
-                                  "required": true,
-                                  "schema": {
-                                    "type": "string"
-                                  }
-                                },
-                                {
-                                  "name": "status",
-                                  "required": true,
-                                  "schema": {
-                                    "type": "string"
-                                  }
-                                },
-                                {
-                                  "name": "status_display",
-                                  "required": true,
-                                  "schema": {
-                                    "type": "string"
-                                  }
-                                }
-                              ]
                             }
                           },
                           {
@@ -15315,36 +15001,6 @@
                                   }
                                 ]
                               }
-                            }
-                          },
-                          {
-                            "name": "picked_up_at",
-                            "schema": {
-                              "type": "timestamp"
-                            }
-                          },
-                          {
-                            "name": "picked_up_at_display",
-                            "schema": {
-                              "type": "string"
-                            }
-                          },
-                          {
-                            "name": "pickup_code",
-                            "schema": {
-                              "type": "string"
-                            }
-                          },
-                          {
-                            "name": "ready_for_pickup_at",
-                            "schema": {
-                              "type": "timestamp"
-                            }
-                          },
-                          {
-                            "name": "ready_for_pickup_at_display",
-                            "schema": {
-                              "type": "string"
                             }
                           },
                           {
@@ -15835,14 +15491,6 @@
                           }
                         },
                         {
-                          "name": "due_at_pickup",
-                          "required": true,
-                          "description": "Always false: every order is delivered.",
-                          "schema": {
-                            "type": "boolean"
-                          }
-                        },
-                        {
                           "name": "due_label",
                           "required": true,
                           "description": "Amount due row label in the shopper's storefront language (Due or To pay on delivery), honouring Storefront Messages.",
@@ -16125,80 +15773,6 @@
                           }
                         }
                       ]
-                    }
-                  },
-                  {
-                    "name": "pickup_location",
-                    "required": true,
-                    "description": "Always null: every order is delivered.",
-                    "schema": {
-                      "type": "object",
-                      "nullable": true,
-                      "properties": [
-                        {
-                          "name": "address_lines",
-                          "required": true,
-                          "schema": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            }
-                          }
-                        },
-                        {
-                          "name": "hours",
-                          "required": true,
-                          "schema": {
-                            "type": "string",
-                            "nullable": true
-                          }
-                        },
-                        {
-                          "name": "instructions",
-                          "required": true,
-                          "schema": {
-                            "type": "string",
-                            "nullable": true
-                          }
-                        },
-                        {
-                          "name": "name",
-                          "required": true,
-                          "schema": {
-                            "type": "string"
-                          }
-                        },
-                        {
-                          "name": "phone",
-                          "required": true,
-                          "schema": {
-                            "type": "string"
-                          }
-                        },
-                        {
-                          "name": "phone_display",
-                          "required": true,
-                          "schema": {
-                            "type": "string"
-                          }
-                        },
-                        {
-                          "name": "ready_in_label",
-                          "required": true,
-                          "schema": {
-                            "type": "string"
-                          }
-                        }
-                      ]
-                    }
-                  },
-                  {
-                    "name": "pickup_status",
-                    "required": true,
-                    "description": "Always null: every order is delivered.",
-                    "schema": {
-                      "type": "string",
-                      "nullable": true
                     }
                   },
                   {
@@ -17106,22 +16680,6 @@
                     }
                   },
                   {
-                    "name": "reship_count",
-                    "required": true,
-                    "description": "Always 0.",
-                    "schema": {
-                      "type": "integer"
-                    }
-                  },
-                  {
-                    "name": "return_kind",
-                    "required": true,
-                    "description": "return when the order has a return, or empty when none.",
-                    "schema": {
-                      "type": "string"
-                    }
-                  },
-                  {
                     "name": "return_shipping_mode",
                     "required": true,
                     "description": "How the items of a new return of this order would travel back: pickup (the shipping app's courier collects them), return_label (the customer prints the shipping app's prepaid label), or self_ship; null when returns are not available.",
@@ -17136,15 +16694,6 @@
                     "description": "Latest return's status on this order (requested, approved, in_transit, received, closed, declined, cancelled), or empty when none.",
                     "schema": {
                       "type": "string"
-                    }
-                  },
-                  {
-                    "name": "returned_shipment_url",
-                    "required": true,
-                    "description": "Always null: Tringify doesn't have this any more.",
-                    "schema": {
-                      "type": "url",
-                      "nullable": true
                     }
                   },
                   {
@@ -17163,22 +16712,6 @@
                     "schema": {
                       "type": "url",
                       "nullable": true
-                    }
-                  },
-                  {
-                    "name": "rto_resolution",
-                    "required": true,
-                    "description": "Always empty: Tringify doesn't have this any more.",
-                    "schema": {
-                      "type": "string"
-                    }
-                  },
-                  {
-                    "name": "rto_status",
-                    "required": true,
-                    "description": "Always empty: Tringify doesn't have this any more.",
-                    "schema": {
-                      "type": "string"
                     }
                   },
                   {
@@ -17244,15 +16777,6 @@
                     "schema": {
                       "type": "integer"
                     }
-                  },
-                  {
-                    "name": "undelivered_url",
-                    "required": true,
-                    "description": "Always null: Tringify doesn't have this any more.",
-                    "schema": {
-                      "type": "url",
-                      "nullable": true
-                    }
                   }
                 ]
               }
@@ -17296,14 +16820,6 @@
                           {
                             "name": "created_at_display",
                             "required": true,
-                            "schema": {
-                              "type": "string"
-                            }
-                          },
-                          {
-                            "name": "delivery_issue_status",
-                            "required": true,
-                            "description": "Always empty: Tringify doesn't have this any more.",
                             "schema": {
                               "type": "string"
                             }
@@ -17390,59 +16906,9 @@
                             }
                           },
                           {
-                            "name": "pickup_location_name",
-                            "required": true,
-                            "description": "Always null: every order is delivered.",
-                            "schema": {
-                              "type": "string",
-                              "nullable": true
-                            }
-                          },
-                          {
-                            "name": "pickup_status",
-                            "required": true,
-                            "description": "Always null: every order is delivered.",
-                            "schema": {
-                              "type": "string",
-                              "nullable": true
-                            }
-                          },
-                          {
-                            "name": "reship_count",
-                            "required": true,
-                            "description": "Always 0.",
-                            "schema": {
-                              "type": "integer"
-                            }
-                          },
-                          {
-                            "name": "return_kind",
-                            "required": true,
-                            "description": "return when the order has a return, or empty when none.",
-                            "schema": {
-                              "type": "string"
-                            }
-                          },
-                          {
                             "name": "return_status",
                             "required": true,
                             "description": "Latest customer return's status on this order (requested, approved, in_transit, received, closed, declined, cancelled), or empty when none.",
-                            "schema": {
-                              "type": "string"
-                            }
-                          },
-                          {
-                            "name": "rto_resolution",
-                            "required": true,
-                            "description": "Always empty: Tringify doesn't have this any more.",
-                            "schema": {
-                              "type": "string"
-                            }
-                          },
-                          {
-                            "name": "rto_status",
-                            "required": true,
-                            "description": "Always empty: Tringify doesn't have this any more.",
                             "schema": {
                               "type": "string"
                             }
@@ -18164,7 +17630,7 @@
       {
         "name": "express",
         "availability": "requested",
-        "description": "Express checkout (wallet buttons such as Apple Pay and Google Pay) for the purchase on this page: on a product page the routed product's selected variant and quantity (the cart is untouched), on the cart page the cart, and in global chrome (a cart drawer) the cart on every page, refreshed with the drawer. Print ctx.express.slot where the buttons go, typically in an \"Express checkout\" block under Add to cart or Checkout, and nothing else for it. The slot is platform markup that the platform's own script turns into wallet buttons: themes never contain wallet code and must not restyle, move or remove its children. On a product page the script reads the selected variant and quantity from the page's cart_add form for ctx.product.id, and hides the buttons while a selection cannot use express checkout (variant_reasons, keyed by variant id) or the form carries line properties. When available is false the slot is empty; reason (a code) and reason_label (in the shopper's language) say why, for the theme editor or a short note. The buttons also stay hidden on a device without a wallet. Nothing here varies per visitor beyond market, currency, language and shopping mode, so pages stay cacheable.",
+        "description": "Express checkout (wallet buttons such as Apple Pay and Google Pay) for the purchase on this page: on a product page the routed product's selected variant and quantity (the cart is untouched), on the cart page the cart, and in global chrome (a cart drawer) the cart on every page, refreshed with the drawer. Print ctx.express.slot where the buttons go, typically in an \"Express checkout\" block under Add to cart or Checkout, and nothing else for it. The slot is platform markup that the platform's own script turns into wallet buttons: themes never contain wallet code and must not restyle, move or remove its children. On a product page the script reads the selected variant and quantity from the page's cart_add form for ctx.product.id, and hides the buttons while a selection cannot use express checkout (variant_reasons, keyed by variant id) or the form carries line properties. When available is false the slot is empty; reason (a code) and reason_label (in the shopper's language) say why, for the theme editor or a short note. The buttons also stay hidden on a device without a wallet. Nothing here varies per visitor beyond market, currency and language, so pages stay cacheable.",
         "schema": {
           "type": "object",
           "properties": [
@@ -22613,16 +22079,6 @@
               }
             },
             {
-              "name": "pickup_locations",
-              "description": "Always empty: every order is delivered.",
-              "schema": {
-                "type": "array",
-                "items": {
-                  "ref": "pickup_location"
-                }
-              }
-            },
-            {
               "name": "predictive_search_enabled",
               "description": "Whether predictive search answers: true only while storefront search and predictive search are both on. When false, routes.search_suggest_url answers 404: let the search box submit to routes.search_url without fetching suggestions. Always fetch suggestions from routes.search_suggest_url, which carries the page's language and country address, never a fixed /search/suggest path.",
               "schema": {
@@ -22662,58 +22118,6 @@
               "description": "The store time zone's UTC offset when the page was made, as +HH:MM or -HH:MM (such as \"+05:30\"). A fallback for browsers without Intl time-zone support; it can be stale across a daylight-saving change, so prefer shop.timezone.",
               "schema": {
                 "type": "string"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "name": "shopping",
-        "availability": "always",
-        "description": "Every order is delivered: mode is always delivery and the other fields are empty.",
-        "schema": {
-          "type": "object",
-          "properties": [
-            {
-              "name": "catalog_notice",
-              "required": true,
-              "schema": {
-                "type": "string",
-                "nullable": true
-              }
-            },
-            {
-              "name": "mode",
-              "required": true,
-              "schema": {
-                "type": "string",
-                "enum": [
-                  "delivery",
-                  "pickup"
-                ]
-              }
-            },
-            {
-              "name": "notice",
-              "required": true,
-              "schema": {
-                "type": "string",
-                "nullable": true
-              }
-            },
-            {
-              "name": "pickup_available",
-              "required": true,
-              "schema": {
-                "type": "boolean"
-              }
-            },
-            {
-              "name": "pickup_location",
-              "required": true,
-              "schema": {
-                "ref": "pickup_location",
-                "nullable": true
               }
             }
           ]
@@ -27081,30 +26485,6 @@
           "name": "remove",
           "required": false,
           "description": "true removes the visitor's existing vote."
-        }
-      ]
-    },
-    {
-      "kind": "shopping_mode_set",
-      "group": "runtime",
-      "path": "/shopping-mode",
-      "form_capable": true,
-      "multipart": false,
-      "fields": [
-        {
-          "name": "mode",
-          "required": true,
-          "description": "delivery."
-        },
-        {
-          "name": "return_to",
-          "required": false,
-          "description": "Path on this storefront to return to. Defaults to the referring page."
-        },
-        {
-          "name": "_format",
-          "required": false,
-          "description": "Set to json when submitting with fetch; omit for the normal browser redirect."
         }
       ]
     },

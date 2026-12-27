@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.1
+
+Brings validation, completion and hovers up to date with theme tools v0.1.142.
+
+- **CTX names:** `shopping` and the pickup, exchange and undelivered parcel fields are gone; they were always empty.
+- **Hosted forms:** `shopping_mode_set` is gone.
+
 ## 1.2.0
 
 Brings validation, completion and hovers up to date with theme tools v0.1.141.

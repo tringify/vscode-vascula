@@ -59,7 +59,7 @@
       "markdownDescription": "The store data the section reads. Declare a root such as `product`, or a dotted need such as `cart.item_count`. A section can read only what it declares.\n\n[Documentation](https://dev-docs.tringify.com/ctx/runtime-context)",
       "items": {
         "type": "string",
-        "pattern": "^(age_gate|auth_form|auth_notice|back_in_stock_for_you|blog|blog_author|blog_category|blog_post|blog_recent|blog_tag|brand|breadcrumbs|cart|category|collection|collections|consent|csrf_token|customer|customer_settings|design_mode|express|filters|form_error|form_notice|forms|gift_card|list|localization|localization_prompt|menus|metaobject|metaobject_list|metaobjects|new_in_your_brands|page|pages|phone_countries|picked_for_you|policies|policy|product|products|recently_viewed|restock_notifications|review_photos|reviews|routes|search|shop|shopping|still_thinking|store_reviews|storefront|theme_preview|vendor|wishlist)(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+        "pattern": "^(age_gate|auth_form|auth_notice|back_in_stock_for_you|blog|blog_author|blog_category|blog_post|blog_recent|blog_tag|brand|breadcrumbs|cart|category|collection|collections|consent|csrf_token|customer|customer_settings|design_mode|express|filters|form_error|form_notice|forms|gift_card|list|localization|localization_prompt|menus|metaobject|metaobject_list|metaobjects|new_in_your_brands|page|pages|phone_countries|picked_for_you|policies|policy|product|products|recently_viewed|restock_notifications|review_photos|reviews|routes|search|shop|still_thinking|store_reviews|storefront|theme_preview|vendor|wishlist)(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
         "errorMessage": "Unknown CTX name. A ctx_needs entry is a CTX root, such as product or cart, optionally followed by a field: cart.item_count.",
         "defaultSnippets": [
           {
@@ -169,7 +169,7 @@
           },
           {
             "label": "express",
-            "markdownDescription": "Express checkout (wallet buttons such as Apple Pay and Google Pay) for the purchase on this page: on a product page the routed product's selected variant and quantity (the cart is untouched), on the cart page the cart, and in global chrome (a cart drawer) the cart on every page, refreshed with the drawer. Print ctx.express.slot where the buttons go, typically in an \"Express checkout\" block under Add to cart or Checkout, and nothing else for it. The slot is platform markup that the platform's own script turns into wallet buttons: themes never contain wallet code and must not restyle, move or remove its children. On a product page the script reads the selected variant and quantity from the page's cart_add form for ctx.product.id, and hides the buttons while a selection cannot use express checkout (variant_reasons, keyed by variant id) or the form carries line properties. When available is false the slot is empty; reason (a code) and reason_label (in the shopper's language) say why, for the theme editor or a short note. The buttons also stay hidden on a device without a wallet. Nothing here varies per visitor beyond market, currency, language and shopping mode, so pages stay cacheable. Requested data, available on normal storefront pages.",
+            "markdownDescription": "Express checkout (wallet buttons such as Apple Pay and Google Pay) for the purchase on this page: on a product page the routed product's selected variant and quantity (the cart is untouched), on the cart page the cart, and in global chrome (a cart drawer) the cart on every page, refreshed with the drawer. Print ctx.express.slot where the buttons go, typically in an \"Express checkout\" block under Add to cart or Checkout, and nothing else for it. The slot is platform markup that the platform's own script turns into wallet buttons: themes never contain wallet code and must not restyle, move or remove its children. On a product page the script reads the selected variant and quantity from the page's cart_add form for ctx.product.id, and hides the buttons while a selection cannot use express checkout (variant_reasons, keyed by variant id) or the form carries line properties. When available is false the slot is empty; reason (a code) and reason_label (in the shopper's language) say why, for the theme editor or a short note. The buttons also stay hidden on a device without a wallet. Nothing here varies per visitor beyond market, currency and language, so pages stay cacheable. Requested data, available on normal storefront pages.",
             "body": "express"
           },
           {
@@ -311,11 +311,6 @@
             "label": "shop",
             "markdownDescription": "The store: its name, public contact email, timezone and UTC offset (Settings › General), primary domain, storefront-visible store metafields, the market's standing free-shipping offer, the search switches and Live Chat. Available on every page.",
             "body": "shop"
-          },
-          {
-            "label": "shopping",
-            "markdownDescription": "Every order is delivered: mode is always delivery and the other fields are empty. Available on every page.",
-            "body": "shopping"
           },
           {
             "label": "still_thinking",
@@ -978,11 +973,6 @@
             "body": "cart.items"
           },
           {
-            "label": "cart.mode",
-            "markdownDescription": "Only `mode` of `cart`.",
-            "body": "cart.mode"
-          },
-          {
             "label": "cart.note",
             "markdownDescription": "Only `note` of `cart`.",
             "body": "cart.note"
@@ -996,11 +986,6 @@
             "label": "cart.optional_fees",
             "markdownDescription": "Only `optional_fees` of `cart`.",
             "body": "cart.optional_fees"
-          },
-          {
-            "label": "cart.pickup_location",
-            "markdownDescription": "Only `pickup_location` of `cart`.",
-            "body": "cart.pickup_location"
           },
           {
             "label": "cart.price_notes",
@@ -2673,11 +2658,6 @@
             "body": "shop.name"
           },
           {
-            "label": "shop.pickup_locations",
-            "markdownDescription": "Only `pickup_locations` of `shop`.",
-            "body": "shop.pickup_locations"
-          },
-          {
             "label": "shop.predictive_search_enabled",
             "markdownDescription": "Only `predictive_search_enabled` of `shop`.",
             "body": "shop.predictive_search_enabled"
@@ -2706,31 +2686,6 @@
             "label": "shop.utc_offset",
             "markdownDescription": "Only `utc_offset` of `shop`.",
             "body": "shop.utc_offset"
-          },
-          {
-            "label": "shopping.catalog_notice",
-            "markdownDescription": "Only `catalog_notice` of `shopping`.",
-            "body": "shopping.catalog_notice"
-          },
-          {
-            "label": "shopping.mode",
-            "markdownDescription": "Only `mode` of `shopping`.",
-            "body": "shopping.mode"
-          },
-          {
-            "label": "shopping.notice",
-            "markdownDescription": "Only `notice` of `shopping`.",
-            "body": "shopping.notice"
-          },
-          {
-            "label": "shopping.pickup_available",
-            "markdownDescription": "Only `pickup_available` of `shopping`.",
-            "body": "shopping.pickup_available"
-          },
-          {
-            "label": "shopping.pickup_location",
-            "markdownDescription": "Only `pickup_location` of `shopping`.",
-            "body": "shopping.pickup_location"
           },
           {
             "label": "still_thinking.items",
