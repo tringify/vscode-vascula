@@ -502,6 +502,7 @@ function presetBlockDef(advisory) {
 const opDocs = {
   rename_block: "A local block type was renamed: `from_type` to `to_type` (a declared type, or `theme:<name>` the section accepts).",
   rename_setting: "A setting was renamed in the same scope: `from` to `to`.",
+  copy_setting: "A new setting starts with a kept setting's value, in the same scope: `from` (still declared) to `to` (new). Runs once, on the update that adds `to`; translations are not copied.",
   move_setting: "A setting moved to another scope (section ↔ local block type): `from` to `to`.",
   remove_setting: "A setting was dropped on purpose: `from` only.",
   set_default: "Fill a value for a new setting `to` in saved sections that lack it: `default`.",
@@ -598,12 +599,14 @@ function migrationDef() {
       op("settings_to_blocks", { required: ["blocks"], properties: { blocks: { minItems: 1 } }, allOf: [none("settings_to_blocks", "from", "to", "default")] }),
       op("remove_setting", { required: ["from"], allOf: [none("remove_setting", "to", "default")] }),
       op("rename_setting", { required: ["from", "to"], allOf: [none("rename_setting", "default")] }),
+      op("copy_setting", { required: ["from", "to"], allOf: [none("copy_setting", "default")] }),
       op("move_setting", { required: ["from", "to"], allOf: [none("move_setting", "default")] }),
       op("set_default", { required: ["to", "default"], allOf: [none("set_default", "from")] }),
       op("combine_point", { required: ["from", "from_y", "to"], allOf: [none("combine_point", "default")] }),
     ],
     defaultSnippets: [
       { label: "rename_setting", body: { id: "$1", op: "rename_setting", from: { setting: "$2" }, to: { setting: "$3" } } },
+      { label: "copy_setting", body: { id: "$1", op: "copy_setting", from: { setting: "$2" }, to: { setting: "$3" } } },
       { label: "remove_setting", body: { id: "$1", op: "remove_setting", from: { setting: "$2" } } },
     ],
   };

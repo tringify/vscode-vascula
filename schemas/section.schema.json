@@ -588,6 +588,21 @@
             "body": "blog_category.social_image"
           },
           {
+            "label": "blog_category.source_metafields",
+            "markdownDescription": "Only `source_metafields` of `blog_category`.",
+            "body": "blog_category.source_metafields"
+          },
+          {
+            "label": "blog_category.source_name",
+            "markdownDescription": "Only `source_name` of `blog_category`.",
+            "body": "blog_category.source_name"
+          },
+          {
+            "label": "blog_category.source_slug",
+            "markdownDescription": "Only `source_slug` of `blog_category`.",
+            "body": "blog_category.source_slug"
+          },
+          {
             "label": "blog_category.template_handle",
             "markdownDescription": "Only `template_handle` of `blog_category`.",
             "body": "blog_category.template_handle"
@@ -733,6 +748,21 @@
             "body": "blog_post.social_image"
           },
           {
+            "label": "blog_post.source_metafields",
+            "markdownDescription": "Only `source_metafields` of `blog_post`.",
+            "body": "blog_post.source_metafields"
+          },
+          {
+            "label": "blog_post.source_slug",
+            "markdownDescription": "Only `source_slug` of `blog_post`.",
+            "body": "blog_post.source_slug"
+          },
+          {
+            "label": "blog_post.source_title",
+            "markdownDescription": "Only `source_title` of `blog_post`.",
+            "body": "blog_post.source_title"
+          },
+          {
             "label": "blog_post.tags",
             "markdownDescription": "Only `tags` of `blog_post`.",
             "body": "blog_post.tags"
@@ -836,6 +866,21 @@
             "label": "brand.slug",
             "markdownDescription": "Only `slug` of `brand`.",
             "body": "brand.slug"
+          },
+          {
+            "label": "brand.source_metafields",
+            "markdownDescription": "Only `source_metafields` of `brand`.",
+            "body": "brand.source_metafields"
+          },
+          {
+            "label": "brand.source_name",
+            "markdownDescription": "Only `source_name` of `brand`.",
+            "body": "brand.source_name"
+          },
+          {
+            "label": "brand.source_slug",
+            "markdownDescription": "Only `source_slug` of `brand`.",
+            "body": "brand.source_slug"
           },
           {
             "label": "brand.url",
@@ -1043,6 +1088,21 @@
             "body": "category.slug"
           },
           {
+            "label": "category.source_metafields",
+            "markdownDescription": "Only `source_metafields` of `category`.",
+            "body": "category.source_metafields"
+          },
+          {
+            "label": "category.source_name",
+            "markdownDescription": "Only `source_name` of `category`.",
+            "body": "category.source_name"
+          },
+          {
+            "label": "category.source_slug",
+            "markdownDescription": "Only `source_slug` of `category`.",
+            "body": "category.source_slug"
+          },
+          {
             "label": "category.url",
             "markdownDescription": "Only `url` of `category`.",
             "body": "category.url"
@@ -1106,6 +1166,21 @@
             "label": "collection.slug",
             "markdownDescription": "Only `slug` of `collection`.",
             "body": "collection.slug"
+          },
+          {
+            "label": "collection.source_metafields",
+            "markdownDescription": "Only `source_metafields` of `collection`.",
+            "body": "collection.source_metafields"
+          },
+          {
+            "label": "collection.source_name",
+            "markdownDescription": "Only `source_name` of `collection`.",
+            "body": "collection.source_name"
+          },
+          {
+            "label": "collection.source_slug",
+            "markdownDescription": "Only `source_slug` of `collection`.",
+            "body": "collection.source_slug"
           },
           {
             "label": "collection.url",
@@ -1853,6 +1928,21 @@
             "body": "page.social_image"
           },
           {
+            "label": "page.source_metafields",
+            "markdownDescription": "Only `source_metafields` of `page`.",
+            "body": "page.source_metafields"
+          },
+          {
+            "label": "page.source_slug",
+            "markdownDescription": "Only `source_slug` of `page`.",
+            "body": "page.source_slug"
+          },
+          {
+            "label": "page.source_title",
+            "markdownDescription": "Only `source_title` of `page`.",
+            "body": "page.source_title"
+          },
+          {
             "label": "page.template_handle",
             "markdownDescription": "Only `template_handle` of `page`.",
             "body": "page.template_handle"
@@ -2228,6 +2318,21 @@
             "body": "product.slug"
           },
           {
+            "label": "product.source_metafields",
+            "markdownDescription": "Only `source_metafields` of `product`.",
+            "body": "product.source_metafields"
+          },
+          {
+            "label": "product.source_slug",
+            "markdownDescription": "Only `source_slug` of `product`.",
+            "body": "product.source_slug"
+          },
+          {
+            "label": "product.source_title",
+            "markdownDescription": "Only `source_title` of `product`.",
+            "body": "product.source_title"
+          },
+          {
             "label": "product.tag_refs",
             "markdownDescription": "Only `tag_refs` of `product`.",
             "body": "product.tag_refs"
@@ -2588,6 +2693,11 @@
             "body": "shop.search_enabled"
           },
           {
+            "label": "shop.source_metafields",
+            "markdownDescription": "Only `source_metafields` of `shop`.",
+            "body": "shop.source_metafields"
+          },
+          {
             "label": "shop.timezone",
             "markdownDescription": "Only `timezone` of `shop`.",
             "body": "shop.timezone"
@@ -2741,6 +2851,21 @@
             "label": "vendor.slug",
             "markdownDescription": "Only `slug` of `vendor`.",
             "body": "vendor.slug"
+          },
+          {
+            "label": "vendor.source_metafields",
+            "markdownDescription": "Only `source_metafields` of `vendor`.",
+            "body": "vendor.source_metafields"
+          },
+          {
+            "label": "vendor.source_name",
+            "markdownDescription": "Only `source_name` of `vendor`.",
+            "body": "vendor.source_name"
+          },
+          {
+            "label": "vendor.source_slug",
+            "markdownDescription": "Only `source_slug` of `vendor`.",
+            "body": "vendor.source_slug"
           },
           {
             "label": "vendor.url",
@@ -3934,6 +4059,7 @@
             "rename_block",
             "rename_setting",
             "move_setting",
+            "copy_setting",
             "remove_setting",
             "set_default",
             "combine_point",
@@ -3943,6 +4069,7 @@
             "A local block type was renamed: `from_type` to `to_type` (a declared type, or `theme:<name>` the section accepts).",
             "A setting was renamed in the same scope: `from` to `to`.",
             "A setting moved to another scope (section ↔ local block type): `from` to `to`.",
+            "A new setting starts with a kept setting's value, in the same scope: `from` (still declared) to `to` (new). Runs once, on the update that adds `to`; translations are not copied.",
             "A setting was dropped on purpose: `from` only.",
             "Fill a value for a new setting `to` in saved sections that lack it: `default`.",
             "Two retired number settings (`from` horizontal, `from_y` vertical) become the point setting `to`.",
@@ -4265,6 +4392,38 @@
           "if": {
             "properties": {
               "op": {
+                "const": "copy_setting"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "from",
+              "to"
+            ],
+            "allOf": [
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "default"
+                      ]
+                    }
+                  ]
+                },
+                "errorMessage": "copy_setting does not take default."
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
                 "const": "move_setting"
               }
             },
@@ -4365,6 +4524,19 @@
           "body": {
             "id": "$1",
             "op": "rename_setting",
+            "from": {
+              "setting": "$2"
+            },
+            "to": {
+              "setting": "$3"
+            }
+          }
+        },
+        {
+          "label": "copy_setting",
+          "body": {
+            "id": "$1",
+            "op": "copy_setting",
             "from": {
               "setting": "$2"
             },

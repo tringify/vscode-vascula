@@ -1,5 +1,5 @@
 {
-  "source": "tringify theme contract, theme-tools v0.1.137",
+  "source": "tringify theme contract, theme-tools v0.1.141",
   "schema_version": 3,
   "setting_types": [
     "blog_category",
@@ -53,6 +53,7 @@
     "rename_block",
     "rename_setting",
     "move_setting",
+    "copy_setting",
     "remove_setting",
     "set_default",
     "combine_point",
@@ -704,6 +705,27 @@
             }
           },
           {
+            "name": "source_metafields",
+            "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+            "schema": {
+              "ref": "metafields"
+            }
+          },
+          {
+            "name": "source_slug",
+            "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_title",
+            "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "title",
             "required": true,
             "schema": {
@@ -925,6 +947,30 @@
             }
           },
           {
+            "name": "source_metafields",
+            "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+            "schema": {
+              "type": "object",
+              "additional_properties": {
+                "type": "any"
+              }
+            }
+          },
+          {
+            "name": "source_name",
+            "description": "The name as the merchant wrote it, the same in every language. Compare with this, and print name. Read only when a template uses it.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_slug",
+            "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "url",
             "description": "The entity's page in the shopper's language and country address. Another language's slug, or an old slug whose change kept its redirect, redirects there.",
             "schema": {
@@ -1101,6 +1147,14 @@
             }
           },
           {
+            "name": "attribute_source_name",
+            "required": true,
+            "description": "The option's name as the merchant wrote it, the same in every language. Compare a setting that names an option with this, and print attribute_name.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "sub_type",
             "required": true,
             "schema": {
@@ -1220,6 +1274,14 @@
                   {
                     "name": "label",
                     "required": true,
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "source_label",
+                    "required": true,
+                    "description": "The value's label as the merchant wrote it, the same in every language. Compare a setting that names a value with this, and print the label.",
                     "schema": {
                       "type": "string"
                     }
@@ -1352,6 +1414,14 @@
             "description": "Whether the merchant asked for the link to open in a new tab. Always false when url is empty.",
             "schema": {
               "type": "boolean"
+            }
+          },
+          {
+            "name": "source_title",
+            "required": true,
+            "description": "The item's title as the merchant wrote it, the same in every language. Compare a setting that names a menu item with this, and print title.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -1629,6 +1699,27 @@
                     }
                   },
                   {
+                    "name": "source_metafields",
+                    "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                    "schema": {
+                      "ref": "metafields"
+                    }
+                  },
+                  {
+                    "name": "source_name",
+                    "description": "The name as the merchant wrote it, the same in every language. Compare with this, and print name. Read only when a template uses it.",
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "source_slug",
+                    "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
                     "name": "url",
                     "required": true,
                     "schema": {
@@ -1736,6 +1827,27 @@
             "schema": {
               "ref": "media",
               "nullable": true
+            }
+          },
+          {
+            "name": "source_metafields",
+            "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+            "schema": {
+              "ref": "metafields"
+            }
+          },
+          {
+            "name": "source_slug",
+            "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_title",
+            "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -1874,6 +1986,27 @@
           {
             "name": "slug",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_metafields",
+            "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+            "schema": {
+              "ref": "metafields"
+            }
+          },
+          {
+            "name": "source_name",
+            "description": "The name as the merchant wrote it, the same in every language. Compare with this, and print name. Read only when a template uses it.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_slug",
+            "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
             "schema": {
               "type": "string"
             }
@@ -2029,6 +2162,27 @@
             "schema": {
               "ref": "media",
               "nullable": true
+            }
+          },
+          {
+            "name": "source_metafields",
+            "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+            "schema": {
+              "ref": "metafields"
+            }
+          },
+          {
+            "name": "source_slug",
+            "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_title",
+            "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+            "schema": {
+              "type": "string"
             }
           },
           {
@@ -2463,6 +2617,14 @@
             }
           },
           {
+            "name": "attribute_source_name",
+            "required": true,
+            "description": "The option's name as the merchant wrote it, the same in every language. Compare a setting that names an option with this, and print attribute_name.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "sub_type",
             "required": true,
             "schema": {
@@ -2605,6 +2767,14 @@
                     "required": true,
                     "schema": {
                       "type": "boolean"
+                    }
+                  },
+                  {
+                    "name": "source_label",
+                    "required": true,
+                    "description": "The value's label as the merchant wrote it, the same in every language. Compare a setting that names a value with this, and print the label.",
+                    "schema": {
+                      "type": "string"
                     }
                   },
                   {
@@ -4630,6 +4800,14 @@
                     }
                   },
                   {
+                    "name": "attribute_source_name",
+                    "required": true,
+                    "description": "The option's name as the merchant wrote it, the same in every language. Compare a setting that names an option with this, and print attribute_name.",
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
                     "name": "sub_type",
                     "required": true,
                     "schema": {
@@ -4749,6 +4927,14 @@
                           {
                             "name": "label",
                             "required": true,
+                            "schema": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "name": "source_label",
+                            "required": true,
+                            "description": "The value's label as the merchant wrote it, the same in every language. Compare a setting that names a value with this, and print the label.",
                             "schema": {
                               "type": "string"
                             }
@@ -6078,8 +6264,24 @@
                     }
                   },
                   {
+                    "name": "attribute_source_name",
+                    "required": true,
+                    "description": "The option's name as the merchant wrote it, the same in every language. Compare a setting that names an option with this, and print attribute_name.",
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
                     "name": "option_label",
                     "required": true,
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "option_source_label",
+                    "required": true,
+                    "description": "The value's label as the merchant wrote it, the same in every language. Compare a setting that names a value with this, and print the label.",
                     "schema": {
                       "type": "string"
                     }
@@ -6223,8 +6425,24 @@
                     }
                   },
                   {
+                    "name": "attribute_source_name",
+                    "required": true,
+                    "description": "The option's name as the merchant wrote it, the same in every language. Compare a setting that names an option with this, and print attribute_name.",
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
                     "name": "option_label",
                     "required": true,
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "option_source_label",
+                    "required": true,
+                    "description": "The value's label as the merchant wrote it, the same in every language. Compare a setting that names a value with this, and print the label.",
                     "schema": {
                       "type": "string"
                     }
@@ -6352,6 +6570,27 @@
             }
           },
           {
+            "name": "source_metafields",
+            "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+            "schema": {
+              "ref": "metafields"
+            }
+          },
+          {
+            "name": "source_slug",
+            "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "source_title",
+            "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "tag_refs",
             "description": "The product's tags as id, name, slug and url, in name order (at most 50), as on the product page. Read with tags, once per card list.",
             "schema": {
@@ -6378,6 +6617,14 @@
                     "name": "slug",
                     "required": true,
                     "description": "The tag's slug: the same in every language, and the value the tags filter takes (filter.tags=<slug>). Tags have no page of their own.",
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "source_name",
+                    "required": true,
+                    "description": "The tag's name as the merchant wrote it, the same in every language. Compare a setting that names a tag with this, and print name.",
                     "schema": {
                       "type": "string"
                     }
@@ -6623,8 +6870,24 @@
             }
           },
           {
+            "name": "attribute_source_name",
+            "required": true,
+            "description": "The option's name as the merchant wrote it, the same in every language. Compare a setting that names an option with this, and print attribute_name.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "option_label",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "option_source_label",
+            "required": true,
+            "description": "The value's label as the merchant wrote it, the same in every language. Compare a setting that names a value with this, and print the label.",
             "schema": {
               "type": "string"
             }
@@ -7880,8 +8143,24 @@
                     }
                   },
                   {
+                    "name": "attribute_source_name",
+                    "required": true,
+                    "description": "The option's name as the merchant wrote it, the same in every language. Compare a setting that names an option with this, and print attribute_name.",
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
                     "name": "option_label",
                     "required": true,
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "option_source_label",
+                    "required": true,
+                    "description": "The value's label as the merchant wrote it, the same in every language. Compare a setting that names a value with this, and print the label.",
                     "schema": {
                       "type": "string"
                     }
@@ -7994,6 +8273,13 @@
             "schema": {
               "type": "string",
               "nullable": true
+            }
+          },
+          {
+            "name": "source_metafields",
+            "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+            "schema": {
+              "ref": "metafields"
             }
           },
           {
@@ -8632,6 +8918,27 @@
                             }
                           },
                           {
+                            "name": "source_metafields",
+                            "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                            "schema": {
+                              "ref": "metafields"
+                            }
+                          },
+                          {
+                            "name": "source_name",
+                            "description": "The name as the merchant wrote it, the same in every language. Compare with this, and print name. Read only when a template uses it.",
+                            "schema": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "name": "source_slug",
+                            "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                            "schema": {
+                              "type": "string"
+                            }
+                          },
+                          {
                             "name": "template_handle",
                             "required": true,
                             "description": "The blog category template the merchant assigned; null for the default template.",
@@ -8901,6 +9208,27 @@
                               }
                             },
                             {
+                              "name": "source_metafields",
+                              "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                              "schema": {
+                                "ref": "metafields"
+                              }
+                            },
+                            {
+                              "name": "source_name",
+                              "description": "The name as the merchant wrote it, the same in every language. Compare with this, and print name. Read only when a template uses it.",
+                              "schema": {
+                                "type": "string"
+                              }
+                            },
+                            {
+                              "name": "source_slug",
+                              "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                              "schema": {
+                                "type": "string"
+                              }
+                            },
+                            {
                               "name": "url",
                               "required": true,
                               "schema": {
@@ -9008,6 +9336,27 @@
                       "schema": {
                         "ref": "media",
                         "nullable": true
+                      }
+                    },
+                    {
+                      "name": "source_metafields",
+                      "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                      "schema": {
+                        "ref": "metafields"
+                      }
+                    },
+                    {
+                      "name": "source_slug",
+                      "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "name": "source_title",
+                      "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+                      "schema": {
+                        "type": "string"
                       }
                     },
                     {
@@ -9308,6 +9657,27 @@
               }
             },
             {
+              "name": "source_metafields",
+              "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+              "schema": {
+                "ref": "metafields"
+              }
+            },
+            {
+              "name": "source_name",
+              "description": "The name as the merchant wrote it, the same in every language. Compare with this, and print name. Read only when a template uses it.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "source_slug",
+              "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
               "name": "template_handle",
               "required": true,
               "description": "The blog category template the merchant assigned; null for the default template.",
@@ -9445,6 +9815,27 @@
                     {
                       "name": "slug",
                       "required": true,
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "name": "source_metafields",
+                      "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                      "schema": {
+                        "ref": "metafields"
+                      }
+                    },
+                    {
+                      "name": "source_name",
+                      "description": "The name as the merchant wrote it, the same in every language. Compare with this, and print name. Read only when a template uses it.",
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "name": "source_slug",
+                      "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
                       "schema": {
                         "type": "string"
                       }
@@ -9746,6 +10137,27 @@
                             }
                           },
                           {
+                            "name": "source_metafields",
+                            "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                            "schema": {
+                              "ref": "metafields"
+                            }
+                          },
+                          {
+                            "name": "source_name",
+                            "description": "The name as the merchant wrote it, the same in every language. Compare with this, and print name. Read only when a template uses it.",
+                            "schema": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "name": "source_slug",
+                            "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                            "schema": {
+                              "type": "string"
+                            }
+                          },
+                          {
                             "name": "url",
                             "required": true,
                             "schema": {
@@ -9853,6 +10265,27 @@
                     "schema": {
                       "ref": "media",
                       "nullable": true
+                    }
+                  },
+                  {
+                    "name": "source_metafields",
+                    "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                    "schema": {
+                      "ref": "metafields"
+                    }
+                  },
+                  {
+                    "name": "source_slug",
+                    "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "source_title",
+                    "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+                    "schema": {
+                      "type": "string"
                     }
                   },
                   {
@@ -10069,6 +10502,27 @@
                             }
                           },
                           {
+                            "name": "source_metafields",
+                            "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                            "schema": {
+                              "ref": "metafields"
+                            }
+                          },
+                          {
+                            "name": "source_name",
+                            "description": "The name as the merchant wrote it, the same in every language. Compare with this, and print name. Read only when a template uses it.",
+                            "schema": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "name": "source_slug",
+                            "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                            "schema": {
+                              "type": "string"
+                            }
+                          },
+                          {
                             "name": "url",
                             "required": true,
                             "schema": {
@@ -10176,6 +10630,27 @@
                     "schema": {
                       "ref": "media",
                       "nullable": true
+                    }
+                  },
+                  {
+                    "name": "source_metafields",
+                    "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                    "schema": {
+                      "ref": "metafields"
+                    }
+                  },
+                  {
+                    "name": "source_slug",
+                    "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                    "schema": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "name": "source_title",
+                    "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+                    "schema": {
+                      "type": "string"
                     }
                   },
                   {
@@ -10402,6 +10877,27 @@
                               }
                             },
                             {
+                              "name": "source_metafields",
+                              "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                              "schema": {
+                                "ref": "metafields"
+                              }
+                            },
+                            {
+                              "name": "source_name",
+                              "description": "The name as the merchant wrote it, the same in every language. Compare with this, and print name. Read only when a template uses it.",
+                              "schema": {
+                                "type": "string"
+                              }
+                            },
+                            {
+                              "name": "source_slug",
+                              "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                              "schema": {
+                                "type": "string"
+                              }
+                            },
+                            {
                               "name": "url",
                               "required": true,
                               "schema": {
@@ -10509,6 +11005,27 @@
                       "schema": {
                         "ref": "media",
                         "nullable": true
+                      }
+                    },
+                    {
+                      "name": "source_metafields",
+                      "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                      "schema": {
+                        "ref": "metafields"
+                      }
+                    },
+                    {
+                      "name": "source_slug",
+                      "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "name": "source_title",
+                      "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+                      "schema": {
+                        "type": "string"
                       }
                     },
                     {
@@ -10628,6 +11145,27 @@
               "schema": {
                 "ref": "media",
                 "nullable": true
+              }
+            },
+            {
+              "name": "source_metafields",
+              "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+              "schema": {
+                "ref": "metafields"
+              }
+            },
+            {
+              "name": "source_slug",
+              "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "source_title",
+              "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+              "schema": {
+                "type": "string"
               }
             },
             {
@@ -10837,6 +11375,27 @@
                         }
                       },
                       {
+                        "name": "source_metafields",
+                        "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                        "schema": {
+                          "ref": "metafields"
+                        }
+                      },
+                      {
+                        "name": "source_name",
+                        "description": "The name as the merchant wrote it, the same in every language. Compare with this, and print name. Read only when a template uses it.",
+                        "schema": {
+                          "type": "string"
+                        }
+                      },
+                      {
+                        "name": "source_slug",
+                        "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                        "schema": {
+                          "type": "string"
+                        }
+                      },
+                      {
                         "name": "url",
                         "required": true,
                         "schema": {
@@ -10944,6 +11503,27 @@
                 "schema": {
                   "ref": "media",
                   "nullable": true
+                }
+              },
+              {
+                "name": "source_metafields",
+                "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                "schema": {
+                  "ref": "metafields"
+                }
+              },
+              {
+                "name": "source_slug",
+                "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              {
+                "name": "source_title",
+                "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+                "schema": {
+                  "type": "string"
                 }
               },
               {
@@ -11910,6 +12490,23 @@
                                   {
                                     "name": "name",
                                     "required": true,
+                                    "description": "The option's name in the shopper's language.",
+                                    "schema": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "name": "source_name",
+                                    "required": true,
+                                    "description": "The option's name as the merchant wrote it, the same in every language. Compare a setting that names an option with this, and print name.",
+                                    "schema": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "name": "source_value",
+                                    "required": true,
+                                    "description": "The chosen value as the merchant wrote it, the same in every language.",
                                     "schema": {
                                       "type": "string"
                                     }
@@ -11917,6 +12514,7 @@
                                   {
                                     "name": "value",
                                     "required": true,
+                                    "description": "The chosen value in the shopper's language.",
                                     "schema": {
                                       "type": "string"
                                     }
@@ -12504,6 +13102,23 @@
                                   {
                                     "name": "name",
                                     "required": true,
+                                    "description": "The option's name in the shopper's language.",
+                                    "schema": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "name": "source_name",
+                                    "required": true,
+                                    "description": "The option's name as the merchant wrote it, the same in every language. Compare a setting that names an option with this, and print name.",
+                                    "schema": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "name": "source_value",
+                                    "required": true,
+                                    "description": "The chosen value as the merchant wrote it, the same in every language.",
                                     "schema": {
                                       "type": "string"
                                     }
@@ -12511,6 +13126,7 @@
                                   {
                                     "name": "value",
                                     "required": true,
+                                    "description": "The chosen value in the shopper's language.",
                                     "schema": {
                                       "type": "string"
                                     }
@@ -13075,6 +13691,27 @@
               }
             },
             {
+              "name": "source_metafields",
+              "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+              "schema": {
+                "ref": "metafields"
+              }
+            },
+            {
+              "name": "source_name",
+              "description": "The name as the merchant wrote it, the same in every language. Compare with this, and print name. Read only when a template uses it.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "source_slug",
+              "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
               "name": "url",
               "schema": {
                 "type": "url"
@@ -13183,6 +13820,27 @@
             {
               "name": "slug",
               "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "source_metafields",
+              "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+              "schema": {
+                "ref": "metafields"
+              }
+            },
+            {
+              "name": "source_name",
+              "description": "The name as the merchant wrote it, the same in every language. Compare with this, and print name. Read only when a template uses it.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "source_slug",
+              "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
               "schema": {
                 "type": "string"
               }
@@ -17879,6 +18537,13 @@
                       }
                     },
                     {
+                      "name": "source_label",
+                      "description": "The filter's name as the merchant stored it, the same in every language. To find a filter, key is steadier.",
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
                       "name": "values",
                       "required": true,
                       "schema": {
@@ -17961,6 +18626,13 @@
                               "required": true,
                               "schema": {
                                 "type": "boolean"
+                              }
+                            },
+                            {
+                              "name": "source_label",
+                              "description": "The value's name as the merchant wrote it, the same in every language. Compare a setting that names a value with this, and print label. Read only when a template uses it.",
+                              "schema": {
+                                "type": "string"
                               }
                             },
                             {
@@ -19608,6 +20280,27 @@
               }
             },
             {
+              "name": "source_metafields",
+              "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+              "schema": {
+                "ref": "metafields"
+              }
+            },
+            {
+              "name": "source_slug",
+              "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "source_title",
+              "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
               "name": "template_handle",
               "required": true,
               "description": "The page template the merchant assigned to this page (the template page.<handle>), or null for the default page template. A page whose assigned template is not in the theme renders with the default page template.",
@@ -20513,6 +21206,27 @@
               }
             },
             {
+              "name": "source_metafields",
+              "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+              "schema": {
+                "ref": "metafields"
+              }
+            },
+            {
+              "name": "source_slug",
+              "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "source_title",
+              "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
               "name": "tag_refs",
               "required": true,
               "description": "The product's tags as id, name, slug and url, in name order.",
@@ -20540,6 +21254,14 @@
                       "name": "slug",
                       "required": true,
                       "description": "The tag's slug: the same in every language, and the value the tags filter takes (filter.tags=<slug>). Tags have no page of their own.",
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "name": "source_name",
+                      "required": true,
+                      "description": "The tag's name as the merchant wrote it, the same in every language. Compare a setting that names a tag with this, and print name.",
                       "schema": {
                         "type": "string"
                       }
@@ -21776,6 +22498,27 @@
                         }
                       },
                       {
+                        "name": "source_metafields",
+                        "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                        "schema": {
+                          "ref": "metafields"
+                        }
+                      },
+                      {
+                        "name": "source_slug",
+                        "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                        "schema": {
+                          "type": "string"
+                        }
+                      },
+                      {
+                        "name": "source_title",
+                        "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+                        "schema": {
+                          "type": "string"
+                        }
+                      },
+                      {
                         "name": "title",
                         "required": true,
                         "schema": {
@@ -21898,6 +22641,13 @@
               "description": "Whether storefront search is on (Online Store › Search in Store Admin). When false, routes.search_url and routes.search_suggest_url answer 404: hide the search box and search links.",
               "schema": {
                 "type": "boolean"
+              }
+            },
+            {
+              "name": "source_metafields",
+              "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+              "schema": {
+                "ref": "metafields"
               }
             },
             {
@@ -22723,6 +23473,14 @@
                                     }
                                   },
                                   {
+                                    "name": "attribute_source_name",
+                                    "required": true,
+                                    "description": "The option's name as the merchant wrote it, the same in every language. Compare a setting that names an option with this, and print attribute_name.",
+                                    "schema": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
                                     "name": "sub_type",
                                     "required": true,
                                     "schema": {
@@ -22842,6 +23600,14 @@
                                           {
                                             "name": "label",
                                             "required": true,
+                                            "schema": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          {
+                                            "name": "source_label",
+                                            "required": true,
+                                            "description": "The value's label as the merchant wrote it, the same in every language. Compare a setting that names a value with this, and print the label.",
                                             "schema": {
                                               "type": "string"
                                             }
@@ -24159,8 +24925,24 @@
                                     }
                                   },
                                   {
+                                    "name": "attribute_source_name",
+                                    "required": true,
+                                    "description": "The option's name as the merchant wrote it, the same in every language. Compare a setting that names an option with this, and print attribute_name.",
+                                    "schema": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
                                     "name": "option_label",
                                     "required": true,
+                                    "schema": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "name": "option_source_label",
+                                    "required": true,
+                                    "description": "The value's label as the merchant wrote it, the same in every language. Compare a setting that names a value with this, and print the label.",
                                     "schema": {
                                       "type": "string"
                                     }
@@ -24299,8 +25081,24 @@
                                     }
                                   },
                                   {
+                                    "name": "attribute_source_name",
+                                    "required": true,
+                                    "description": "The option's name as the merchant wrote it, the same in every language. Compare a setting that names an option with this, and print attribute_name.",
+                                    "schema": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
                                     "name": "option_label",
                                     "required": true,
+                                    "schema": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "name": "option_source_label",
+                                    "required": true,
+                                    "description": "The value's label as the merchant wrote it, the same in every language. Compare a setting that names a value with this, and print the label.",
                                     "schema": {
                                       "type": "string"
                                     }
@@ -24427,6 +25225,27 @@
                             }
                           },
                           {
+                            "name": "source_metafields",
+                            "description": "The same metafields as the merchant wrote them, the same in every language: text, lists of text and choice labels, with numbers, dates and files as in metafields. References are left out (null). Compare a setting or fixed words with these, and print metafields. Read only when a template uses them.",
+                            "schema": {
+                              "ref": "metafields"
+                            }
+                          },
+                          {
+                            "name": "source_slug",
+                            "description": "The slug in the store's own language, the same on every page. Compare a setting that holds a slug with this; links use url. Read only when a template uses it.",
+                            "schema": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "name": "source_title",
+                            "description": "The title as the merchant wrote it, the same in every language. Compare with this, and print title. Read only when a template uses it.",
+                            "schema": {
+                              "type": "string"
+                            }
+                          },
+                          {
                             "name": "tag_refs",
                             "schema": {
                               "type": "array",
@@ -24452,6 +25271,14 @@
                                     "name": "slug",
                                     "required": true,
                                     "description": "The tag's slug: the same in every language, and the value the tags filter takes (filter.tags=<slug>). Tags have no page of their own.",
+                                    "schema": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "name": "source_name",
+                                    "required": true,
+                                    "description": "The tag's name as the merchant wrote it, the same in every language. Compare a setting that names a tag with this, and print name.",
                                     "schema": {
                                       "type": "string"
                                     }
@@ -24579,7 +25406,21 @@
                                             }
                                           },
                                           {
+                                            "name": "attribute_source_name",
+                                            "required": true,
+                                            "schema": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          {
                                             "name": "label",
+                                            "required": true,
+                                            "schema": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          {
+                                            "name": "source_label",
                                             "required": true,
                                             "schema": {
                                               "type": "string"
@@ -24783,6 +25624,23 @@
                                   {
                                     "name": "name",
                                     "required": true,
+                                    "description": "The option's name in the shopper's language.",
+                                    "schema": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "name": "source_name",
+                                    "required": true,
+                                    "description": "The option's name as the merchant wrote it, the same in every language. Compare a setting that names an option with this, and print name.",
+                                    "schema": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "name": "source_value",
+                                    "required": true,
+                                    "description": "The chosen value as the merchant wrote it, the same in every language.",
                                     "schema": {
                                       "type": "string"
                                     }
@@ -24790,6 +25648,7 @@
                                   {
                                     "name": "value",
                                     "required": true,
+                                    "description": "The chosen value in the shopper's language.",
                                     "schema": {
                                       "type": "string"
                                     }

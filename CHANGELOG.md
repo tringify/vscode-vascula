@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+Brings validation, completion and hovers up to date with theme tools v0.1.141.
+
+- **Matching on translated pages:** CTX fields with the merchant's own words: `source_metafields`, `source_title`, `source_name` and `source_slug`, and `source_label` on option values, filters and filter values.
+- **Migrations:** `copy_setting` starts a new setting with the value of one that stays.
+
 ## 1.1.0
 
 Brings validation, completion and hovers up to date with theme tools v0.1.137.
