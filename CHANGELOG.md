@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+Brings validation, completion and hovers up to date with theme tools v0.1.137.
+
+- **Setting types:** `metaobject` and `metaobject_list` (custom content, with `metaobject_type`) and `review`.
+- **Setting fields:** `translatable`, for text that is the same in every language, and `info`, the help text under a setting.
+- **Filters:** `date_passed`, `days_since`, `days_until` and `emphasize`.
+- **CTX names:** `blog_author`, `blog_tag`, `collections`, `metaobject`, `metaobject_list`, `metaobjects`, `review_photos` and `storefront`.
+- **Theme settings:** the `remove_section` migration in `config/settings_schema.json`.
+- Hosted forms and CTX fields match the current platform.
+
 ## 1.0.1
 
 - Publish to Open VSX via trusted publishing alongside Visual Studio Marketplace.

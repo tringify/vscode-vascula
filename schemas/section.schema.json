@@ -59,12 +59,12 @@
       "markdownDescription": "The store data the section reads. Declare a root such as `product`, or a dotted need such as `cart.item_count`. A section can read only what it declares.\n\n[Documentation](https://dev-docs.tringify.com/ctx/runtime-context)",
       "items": {
         "type": "string",
-        "pattern": "^(age_gate|auth_form|auth_notice|back_in_stock_for_you|blog|blog_category|blog_post|blog_recent|brand|breadcrumbs|cart|category|collection|consent|csrf_token|customer|customer_settings|design_mode|express|filters|form_error|form_notice|forms|gift_card|list|localization|localization_prompt|menus|new_in_your_brands|page|pages|phone_countries|picked_for_you|policies|policy|product|products|recently_viewed|restock_notifications|reviews|routes|search|shop|shopping|still_thinking|store_reviews|theme_preview|vendor|wishlist)(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
+        "pattern": "^(age_gate|auth_form|auth_notice|back_in_stock_for_you|blog|blog_author|blog_category|blog_post|blog_recent|blog_tag|brand|breadcrumbs|cart|category|collection|collections|consent|csrf_token|customer|customer_settings|design_mode|express|filters|form_error|form_notice|forms|gift_card|list|localization|localization_prompt|menus|metaobject|metaobject_list|metaobjects|new_in_your_brands|page|pages|phone_countries|picked_for_you|policies|policy|product|products|recently_viewed|restock_notifications|review_photos|reviews|routes|search|shop|shopping|still_thinking|store_reviews|storefront|theme_preview|vendor|wishlist)(\\.[A-Za-z_][A-Za-z0-9_]*)*$",
         "errorMessage": "Unknown CTX name. A ctx_needs entry is a CTX root, such as product or cart, optionally followed by a field: cart.item_count.",
         "defaultSnippets": [
           {
             "label": "age_gate",
-            "markdownDescription": "The store's age gate for this visitor: show is true when the gate applies to the visitor's country. Copy is already in the shopper's language, with the minimum age filled in. Render the gate as the global_overlay section age-gate, and render it only when ctx.age_gate.show is true: the platform adds its gate runtime only then, so a gate rendered while show is false can never be dismissed. Give its root data-tf-age-gate, role=\"dialog\", aria-modal=\"true\" and an aria-labelledby heading, and mark the buttons data-tf-age-gate-confirm and data-tf-age-gate-decline. The platform hides it before first paint for visitors who already confirmed, traps focus, stores the answer for remember_days days (0: the browser session) and handles declining (decline_url, or its own come-back-later screen when decline_url is empty). Keep the page content in the HTML. If the theme renders no age-gate section, the platform adds a plain one. Available on every page.",
+            "markdownDescription": "The store's age gate for this visitor: show is true when the gate applies to this visitor: in selected-countries mode, when they are in or browsing a selected country, or their location is unknown. Copy is already in the shopper's language, with the minimum age filled in. Render the gate as the global_overlay section age-gate, and render it only when ctx.age_gate.show is true: the platform adds its gate runtime only then, so a gate rendered while show is false can never be dismissed. Give its root data-tf-age-gate, role=\"dialog\", aria-modal=\"true\" and an aria-labelledby heading, and mark the buttons data-tf-age-gate-confirm and data-tf-age-gate-decline. The platform hides it before first paint for visitors who already confirmed, traps focus, stores the answer for remember_days days (0: the browser session) and handles declining (decline_url, or its own come-back-later screen when decline_url is empty). Keep the page content in the HTML. If the theme renders no age-gate section, the platform adds a plain one. Available on every page.",
             "body": "age_gate"
           },
           {
@@ -84,23 +84,33 @@
           },
           {
             "label": "blog",
-            "markdownDescription": "The routed blog landing page and paginated article cards. Provided on `blog` pages.",
+            "markdownDescription": "The routed blog list: the blog index, a blog category page, a tag page ({blog list}/tagged/{tag slug}), an author archive ({blog list}/authors/{author slug}) and a month archive ({blog list}/archive/YYYY/MM), each with its page of post cards. Tag pages and author archives are noindex,follow and are not in the sitemap; the blog index and categories are indexable. A tag page renders with the theme's blog_tag template and an author archive with its blog_author template; a theme without that template renders the page with its blog_list template. Provided on `blog_list`, `blog_category`, `blog_tag`, `blog_author` pages.",
             "body": "blog"
           },
           {
+            "label": "blog_author",
+            "markdownDescription": "The routed author archive ({blog list}/authors/{author slug}). An unknown author answers with the theme's 404 page; an author with no published posts renders with no posts. The blog root carries the posts. It renders with the theme's blog_author template, else its blog_list template. Null on every other page. Provided on `blog_author`, `blog_list` pages.",
+            "body": "blog_author"
+          },
+          {
             "label": "blog_category",
-            "markdownDescription": "The routed blog category metadata. The blog root carries its paginated article cards. Provided on `blog_category` pages.",
+            "markdownDescription": "The routed blog category. An unknown slug answers with the theme's 404 page; a category with no published posts renders with no posts. A blog category setting resolves to this same shape. The blog root carries its posts. Provided on `blog_category` pages.",
             "body": "blog_category"
           },
           {
             "label": "blog_post",
-            "markdownDescription": "The routed blog article, author, categories, comments, and comment pagination. Provided on `blog_post` pages.",
+            "markdownDescription": "The routed blog post with its author, categories, tags, comments and comment paging. A slug that opens no published post in the shopper's language answers with the theme's 404 page once the store's redirects are checked. A blog post setting resolves to the same post fields (without content and comments). Only published posts are shown and counted (scheduled posts appear when they publish). Each text field reads its translation in the shopper's language when one is set and not empty, else the item's own value. Provided on `blog` pages.",
             "body": "blog_post"
           },
           {
             "label": "blog_recent",
-            "markdownDescription": "A bounded route-free list of recent published article cards. Requested data, available on normal storefront pages.",
+            "markdownDescription": "The store's 6 newest published posts, the same card fields as blog.items, on any page. Requested data, available on normal storefront pages.",
             "body": "blog_recent"
+          },
+          {
+            "label": "blog_tag",
+            "markdownDescription": "The routed tag page ({blog list}/tagged/{tag slug in the shopper's language}). An unknown slug answers with the theme's 404 page; another language's slug or a slug the tag held before moves (301) to the tag's slug here, and the old ?tag= filter address moves to the tag page. A tag with no published posts renders with no posts. The blog root carries its posts. It renders with the theme's blog_tag template, else its blog_list template. Null on every other page. Provided on `blog_tag`, `blog_list` pages.",
+            "body": "blog_tag"
           },
           {
             "label": "brand",
@@ -128,8 +138,13 @@
             "body": "collection"
           },
           {
+            "label": "collections",
+            "markdownDescription": "Route-free index of the store's active collections for any page (story rows, collection walls, footer lists): the first 50 by name, and whether there are more. Requested data, available on normal storefront pages.",
+            "body": "collections"
+          },
+          {
             "label": "consent",
-            "markdownDescription": "Visitor consent state. available_categories lists the optional cookie categories the consent banner offers, in display order; categories lists the ones the visitor has granted. Available on every page.",
+            "markdownDescription": "Visitor consent state. available_categories lists the optional cookie categories the consent banner offers, in display order; categories lists the ones the visitor has granted. The consent preferences must be openable by every visitor, also where required is false (no banner shown), from the privacy_choices link. privacy_choices.show is true when the store shows its opt-out link to this visitor: render privacy_choices.label as a footer link on every page that opens the consent preferences, where the advertising categories (selling or sharing) can be switched off. gpc is true when the browser sends Global Privacy Control: the advertising categories are then off unless the visitor chose otherwise, and the preferences should show gpc_message. Available on every page.",
             "body": "consent"
           },
           {
@@ -199,8 +214,23 @@
           },
           {
             "label": "menus",
-            "markdownDescription": "Available navigation menus keyed by handle. Resource picker settings resolve a selected menu to its full item tree. Available on every page.",
+            "markdownDescription": "Available navigation menus keyed by handle (summaries, no items). A menu setting resolves the chosen menu to its full item tree; a setting that names a handle the menu was renamed from still finds it (up to 20 old handles), while this map lists each menu under its current handle only. Available on every page.",
             "body": "menus"
+          },
+          {
+            "label": "metaobject",
+            "markdownDescription": "The routed custom content entry page (/<type address>/<entry handle>, the type's address in the shopper's language). It renders with the template metaobject__<type handle> when the theme has one, else metaobject, else the platform's own layout. A draft or deleted entry, or a type without web pages, answers with the theme's 404 page once the store's redirects are checked. A metaobject setting resolves to this same shape. Provided on `metaobject` pages.",
+            "body": "metaobject"
+          },
+          {
+            "label": "metaobject_list",
+            "markdownDescription": "The routed list page of a custom content type with web pages (/<type address>): the type and one page of its active entries by display name. It renders with the template metaobject_list__<type handle> when the theme has one, else metaobject_list, else the platform's own layout. ?page= addresses each page; a page past the last answers with the theme's 404 page. Provided on `metaobject_list` pages.",
+            "body": "metaobject_list"
+          },
+          {
+            "label": "metaobjects",
+            "markdownDescription": "Custom content (metaobjects) by type handle, for any page: ctx.metaobjects.<type handle> is the type's first 50 active entries by display name, and whether there are more (for item in ctx.metaobjects.faq.entries). Each type is read only when a template first uses it; a handle the store has no active type for reads as null. A theme reads only the types it declares in config/metaobjects.json. Requested data, available on normal storefront pages.",
+            "body": "metaobjects"
           },
           {
             "label": "new_in_your_brands",
@@ -209,12 +239,12 @@
           },
           {
             "label": "page",
-            "markdownDescription": "The routed published content page. Provided on `page` pages.",
+            "markdownDescription": "The routed published content page. A slug that opens no published page in the shopper's language (a draft, a deleted page, another language's slug) answers with the theme's 404 page once the store's redirects are checked. A page setting resolves to this same shape. Provided on `page` pages.",
             "body": "page"
           },
           {
             "label": "pages",
-            "markdownDescription": "Bounded route-free index of published content pages for navigation surfaces. Requested data, available on normal storefront pages.",
+            "markdownDescription": "Route-free index of published content pages for navigation surfaces: the first 100 by title, and whether there are more. Requested data, available on normal storefront pages.",
             "body": "pages"
           },
           {
@@ -229,12 +259,12 @@
           },
           {
             "label": "policies",
-            "markdownDescription": "Route-free index of published store policies for legal navigation. Requested data, available on normal storefront pages.",
+            "markdownDescription": "Route-free index of the store's shown policies for legal navigation, in the fixed policy order Store Admin uses. A policy is shown when it is published and has readable text in the shopper's language (its translated content when set, else its own): text left after removing markup and whitespace, so an empty paragraph does not count. A policy that is not shown is left out of policies, menus, policy settings and the checkout footer, and its page is the theme's 404 page. Requested data, available on normal storefront pages.",
             "body": "policies"
           },
           {
             "label": "policy",
-            "markdownDescription": "The routed published store policy. Provided on `policy` pages.",
+            "markdownDescription": "The routed store policy. A policy is shown when it is published and has readable text in the shopper's language (its translated content when set, else its own): text left after removing markup and whitespace, so an empty paragraph does not count. A policy that is not shown is left out of policies, menus, policy settings and the checkout footer, and its page is the theme's 404 page. A slug that opens no shown policy answers with the theme's 404 page once the store's redirects are checked. A policy setting stores the policy's type (privacy, terms, ...), which every store shares, and resolves to this same shape. Provided on `policy` pages.",
             "body": "policy"
           },
           {
@@ -258,6 +288,11 @@
             "body": "restock_notifications"
           },
           {
+            "label": "review_photos",
+            "markdownDescription": "The store's newest approved reviews with photos, with product links, for any page. A review setting (the merchant picks one approved review, with or without photos) resolves to one item in this same shape on any page; it is nil once the review is no longer approved, its product is no longer active or reviews are off, so moderation stays in control. Requested data, available on normal storefront pages.",
+            "body": "review_photos"
+          },
+          {
             "label": "reviews",
             "markdownDescription": "Product review availability, aggregates, filters, and approved review rows. Requested; provided on `product` pages.",
             "body": "reviews"
@@ -269,17 +304,17 @@
           },
           {
             "label": "search",
-            "markdownDescription": "The search query, grouped result totals, and canonical result projections. Provided on `search` pages.",
+            "markdownDescription": "The search query, grouped result totals, and canonical result projections. results and totals are keyed by the result types the merchant shows in search (Online Store › Search in Store Admin): products, collections, categories, vendors, brands, pages, blog_posts, blog_categories, policies and custom_content (the web pages of custom content entries, found by their display name, searchable fields and SEO text). Provided on `search` pages.",
             "body": "search"
           },
           {
             "label": "shop",
-            "markdownDescription": "Store identity, storefront-visible store metafields, and the active market's standing free-shipping offer. Available on every page.",
+            "markdownDescription": "The store: its name, public contact email, timezone and UTC offset (Settings › General), primary domain, storefront-visible store metafields, the market's standing free-shipping offer, the search switches and Live Chat. Available on every page.",
             "body": "shop"
           },
           {
             "label": "shopping",
-            "markdownDescription": "How the shopper is shopping: delivery, or pickup at one store location. In pickup mode every stock figure (product, card, filter, search, cart) is that location's stock, and checkout skips shipping. Switch with the shopping_mode_set action; shop.pickup_locations lists the locations offered to this shopper. A pickup location outside the shopper's market (or one that stopped offering pickup) resets the mode to delivery; on that request notice carries the message to show the shopper, and is null otherwise. In pickup mode catalog_notice names the location the catalog is shown for (\"Showing products stocked at …\" when pickup_location.stocked_only, else \"Showing stock at …\"): show it with a way to change the location wherever products are listed; it is null for delivery. Available on every page.",
+            "markdownDescription": "Every order is delivered: mode is always delivery and the other fields are empty. Available on every page.",
             "body": "shopping"
           },
           {
@@ -291,6 +326,11 @@
             "label": "store_reviews",
             "markdownDescription": "Store-wide approved reviews with product links and pagination. Requested data, available on normal storefront pages.",
             "body": "store_reviews"
+          },
+          {
+            "label": "storefront",
+            "markdownDescription": "The storefront's own state, for its password, coming-soon and maintenance pages: the launch date a coming-soon page counts down to, the time a maintenance page expects to be back, and the link that lets the store owner sign in and see the store past the page. Times are RFC 3339 in the store's time zone with its offset (shop.timezone); pages are cached, so compare them with the browser's clock rather than printing a countdown from the page. Available on every page.",
+            "body": "storefront"
           },
           {
             "label": "theme_preview",
@@ -423,6 +463,16 @@
             "body": "back_in_stock_for_you.items"
           },
           {
+            "label": "blog.all_categories",
+            "markdownDescription": "Only `all_categories` of `blog`.",
+            "body": "blog.all_categories"
+          },
+          {
+            "label": "blog.all_tags",
+            "markdownDescription": "Only `all_tags` of `blog`.",
+            "body": "blog.all_tags"
+          },
+          {
             "label": "blog.archives",
             "markdownDescription": "Only `archives` of `blog`.",
             "body": "blog.archives"
@@ -438,6 +488,11 @@
             "body": "blog.items"
           },
           {
+            "label": "blog.month",
+            "markdownDescription": "Only `month` of `blog`.",
+            "body": "blog.month"
+          },
+          {
             "label": "blog.pagination",
             "markdownDescription": "Only `pagination` of `blog`.",
             "body": "blog.pagination"
@@ -448,14 +503,49 @@
             "body": "blog.search"
           },
           {
-            "label": "blog.tag",
-            "markdownDescription": "Only `tag` of `blog`.",
-            "body": "blog.tag"
+            "label": "blog_author.avatar",
+            "markdownDescription": "Only `avatar` of `blog_author`.",
+            "body": "blog_author.avatar"
+          },
+          {
+            "label": "blog_author.bio",
+            "markdownDescription": "Only `bio` of `blog_author`.",
+            "body": "blog_author.bio"
+          },
+          {
+            "label": "blog_author.id",
+            "markdownDescription": "Only `id` of `blog_author`.",
+            "body": "blog_author.id"
+          },
+          {
+            "label": "blog_author.name",
+            "markdownDescription": "Only `name` of `blog_author`.",
+            "body": "blog_author.name"
+          },
+          {
+            "label": "blog_author.post_count",
+            "markdownDescription": "Only `post_count` of `blog_author`.",
+            "body": "blog_author.post_count"
+          },
+          {
+            "label": "blog_author.slug",
+            "markdownDescription": "Only `slug` of `blog_author`.",
+            "body": "blog_author.slug"
+          },
+          {
+            "label": "blog_author.url",
+            "markdownDescription": "Only `url` of `blog_author`.",
+            "body": "blog_author.url"
           },
           {
             "label": "blog_category.description",
             "markdownDescription": "Only `description` of `blog_category`.",
             "body": "blog_category.description"
+          },
+          {
+            "label": "blog_category.id",
+            "markdownDescription": "Only `id` of `blog_category`.",
+            "body": "blog_category.id"
           },
           {
             "label": "blog_category.metafields",
@@ -466,6 +556,11 @@
             "label": "blog_category.name",
             "markdownDescription": "Only `name` of `blog_category`.",
             "body": "blog_category.name"
+          },
+          {
+            "label": "blog_category.noindex",
+            "markdownDescription": "Only `noindex` of `blog_category`.",
+            "body": "blog_category.noindex"
           },
           {
             "label": "blog_category.post_count",
@@ -486,6 +581,21 @@
             "label": "blog_category.slug",
             "markdownDescription": "Only `slug` of `blog_category`.",
             "body": "blog_category.slug"
+          },
+          {
+            "label": "blog_category.social_image",
+            "markdownDescription": "Only `social_image` of `blog_category`.",
+            "body": "blog_category.social_image"
+          },
+          {
+            "label": "blog_category.template_handle",
+            "markdownDescription": "Only `template_handle` of `blog_category`.",
+            "body": "blog_category.template_handle"
+          },
+          {
+            "label": "blog_category.url",
+            "markdownDescription": "Only `url` of `blog_category`.",
+            "body": "blog_category.url"
           },
           {
             "label": "blog_post.author",
@@ -563,9 +673,29 @@
             "body": "blog_post.feed_urls"
           },
           {
+            "label": "blog_post.id",
+            "markdownDescription": "Only `id` of `blog_post`.",
+            "body": "blog_post.id"
+          },
+          {
             "label": "blog_post.metafields",
             "markdownDescription": "Only `metafields` of `blog_post`.",
             "body": "blog_post.metafields"
+          },
+          {
+            "label": "blog_post.next_post",
+            "markdownDescription": "Only `next_post` of `blog_post`.",
+            "body": "blog_post.next_post"
+          },
+          {
+            "label": "blog_post.noindex",
+            "markdownDescription": "Only `noindex` of `blog_post`.",
+            "body": "blog_post.noindex"
+          },
+          {
+            "label": "blog_post.previous_post",
+            "markdownDescription": "Only `previous_post` of `blog_post`.",
+            "body": "blog_post.previous_post"
           },
           {
             "label": "blog_post.published_at",
@@ -573,9 +703,9 @@
             "body": "blog_post.published_at"
           },
           {
-            "label": "blog_post.published_at_iso",
-            "markdownDescription": "Only `published_at_iso` of `blog_post`.",
-            "body": "blog_post.published_at_iso"
+            "label": "blog_post.published_at_display",
+            "markdownDescription": "Only `published_at_display` of `blog_post`.",
+            "body": "blog_post.published_at_display"
           },
           {
             "label": "blog_post.related_posts",
@@ -598,9 +728,19 @@
             "body": "blog_post.slug"
           },
           {
+            "label": "blog_post.social_image",
+            "markdownDescription": "Only `social_image` of `blog_post`.",
+            "body": "blog_post.social_image"
+          },
+          {
             "label": "blog_post.tags",
             "markdownDescription": "Only `tags` of `blog_post`.",
             "body": "blog_post.tags"
+          },
+          {
+            "label": "blog_post.template_handle",
+            "markdownDescription": "Only `template_handle` of `blog_post`.",
+            "body": "blog_post.template_handle"
           },
           {
             "label": "blog_post.title",
@@ -608,14 +748,54 @@
             "body": "blog_post.title"
           },
           {
-            "label": "blog_post.updated_at_iso",
-            "markdownDescription": "Only `updated_at_iso` of `blog_post`.",
-            "body": "blog_post.updated_at_iso"
+            "label": "blog_post.updated_at",
+            "markdownDescription": "Only `updated_at` of `blog_post`.",
+            "body": "blog_post.updated_at"
+          },
+          {
+            "label": "blog_post.updated_at_display",
+            "markdownDescription": "Only `updated_at_display` of `blog_post`.",
+            "body": "blog_post.updated_at_display"
+          },
+          {
+            "label": "blog_post.url",
+            "markdownDescription": "Only `url` of `blog_post`.",
+            "body": "blog_post.url"
+          },
+          {
+            "label": "blog_tag.id",
+            "markdownDescription": "Only `id` of `blog_tag`.",
+            "body": "blog_tag.id"
+          },
+          {
+            "label": "blog_tag.name",
+            "markdownDescription": "Only `name` of `blog_tag`.",
+            "body": "blog_tag.name"
+          },
+          {
+            "label": "blog_tag.post_count",
+            "markdownDescription": "Only `post_count` of `blog_tag`.",
+            "body": "blog_tag.post_count"
+          },
+          {
+            "label": "blog_tag.slug",
+            "markdownDescription": "Only `slug` of `blog_tag`.",
+            "body": "blog_tag.slug"
+          },
+          {
+            "label": "blog_tag.url",
+            "markdownDescription": "Only `url` of `blog_tag`.",
+            "body": "blog_tag.url"
           },
           {
             "label": "brand.description",
             "markdownDescription": "Only `description` of `brand`.",
             "body": "brand.description"
+          },
+          {
+            "label": "brand.has_children",
+            "markdownDescription": "Only `has_children` of `brand`.",
+            "body": "brand.has_children"
           },
           {
             "label": "brand.id",
@@ -778,11 +958,6 @@
             "body": "cart.pickup_location"
           },
           {
-            "label": "cart.price_note",
-            "markdownDescription": "Only `price_note` of `cart`.",
-            "body": "cart.price_note"
-          },
-          {
             "label": "cart.price_notes",
             "markdownDescription": "Only `price_notes` of `cart`.",
             "body": "cart.price_notes"
@@ -938,6 +1113,16 @@
             "body": "collection.url"
           },
           {
+            "label": "collections.has_more",
+            "markdownDescription": "Only `has_more` of `collections`.",
+            "body": "collections.has_more"
+          },
+          {
+            "label": "collections.items",
+            "markdownDescription": "Only `items` of `collections`.",
+            "body": "collections.items"
+          },
+          {
             "label": "consent.available_categories",
             "markdownDescription": "Only `available_categories` of `consent`.",
             "body": "consent.available_categories"
@@ -953,6 +1138,21 @@
             "body": "consent.given"
           },
           {
+            "label": "consent.gpc",
+            "markdownDescription": "Only `gpc` of `consent`.",
+            "body": "consent.gpc"
+          },
+          {
+            "label": "consent.gpc_message",
+            "markdownDescription": "Only `gpc_message` of `consent`.",
+            "body": "consent.gpc_message"
+          },
+          {
+            "label": "consent.privacy_choices",
+            "markdownDescription": "Only `privacy_choices` of `consent`.",
+            "body": "consent.privacy_choices"
+          },
+          {
             "label": "consent.required",
             "markdownDescription": "Only `required` of `consent`.",
             "body": "consent.required"
@@ -966,6 +1166,11 @@
             "label": "customer.accepts_text_marketing",
             "markdownDescription": "Only `accepts_text_marketing` of `customer`.",
             "body": "customer.accepts_text_marketing"
+          },
+          {
+            "label": "customer.account_section",
+            "markdownDescription": "Only `account_section` of `customer`.",
+            "body": "customer.account_section"
           },
           {
             "label": "customer.account_url",
@@ -986,6 +1191,11 @@
             "label": "customer.created_at",
             "markdownDescription": "Only `created_at` of `customer`.",
             "body": "customer.created_at"
+          },
+          {
+            "label": "customer.created_at_display",
+            "markdownDescription": "Only `created_at_display` of `customer`.",
+            "body": "customer.created_at_display"
           },
           {
             "label": "customer.date_of_birth",
@@ -1093,6 +1303,11 @@
             "body": "customer_settings.collect_marketing_consent"
           },
           {
+            "label": "customer_settings.collect_text_marketing_consent",
+            "markdownDescription": "Only `collect_text_marketing_consent` of `customer_settings`.",
+            "body": "customer_settings.collect_text_marketing_consent"
+          },
+          {
             "label": "customer_settings.default_phone_country",
             "markdownDescription": "Only `default_phone_country` of `customer_settings`.",
             "body": "customer_settings.default_phone_country"
@@ -1131,6 +1346,11 @@
             "label": "customer_settings.login_url",
             "markdownDescription": "Only `login_url` of `customer_settings`.",
             "body": "customer_settings.login_url"
+          },
+          {
+            "label": "customer_settings.phone_add_available",
+            "markdownDescription": "Only `phone_add_available` of `customer_settings`.",
+            "body": "customer_settings.phone_add_available"
           },
           {
             "label": "customer_settings.phone_login_available",
@@ -1176,11 +1396,6 @@
             "label": "customer_settings.require_newsletter_double_opt_in",
             "markdownDescription": "Only `require_newsletter_double_opt_in` of `customer_settings`.",
             "body": "customer_settings.require_newsletter_double_opt_in"
-          },
-          {
-            "label": "customer_settings.text_marketing_available",
-            "markdownDescription": "Only `text_marketing_available` of `customer_settings`.",
-            "body": "customer_settings.text_marketing_available"
           },
           {
             "label": "customer_settings.text_marketing_consent_label",
@@ -1448,6 +1663,11 @@
             "body": "localization.locale"
           },
           {
+            "label": "localization.money_format",
+            "markdownDescription": "Only `money_format` of `localization`.",
+            "body": "localization.money_format"
+          },
+          {
             "label": "localization_prompt.can_choose_country",
             "markdownDescription": "Only `can_choose_country` of `localization_prompt`.",
             "body": "localization_prompt.can_choose_country"
@@ -1503,6 +1723,71 @@
             "body": "localization_prompt.visitor_country_code"
           },
           {
+            "label": "metaobject.display_name",
+            "markdownDescription": "Only `display_name` of `metaobject`.",
+            "body": "metaobject.display_name"
+          },
+          {
+            "label": "metaobject.fields",
+            "markdownDescription": "Only `fields` of `metaobject`.",
+            "body": "metaobject.fields"
+          },
+          {
+            "label": "metaobject.handle",
+            "markdownDescription": "Only `handle` of `metaobject`.",
+            "body": "metaobject.handle"
+          },
+          {
+            "label": "metaobject.id",
+            "markdownDescription": "Only `id` of `metaobject`.",
+            "body": "metaobject.id"
+          },
+          {
+            "label": "metaobject.seo",
+            "markdownDescription": "Only `seo` of `metaobject`.",
+            "body": "metaobject.seo"
+          },
+          {
+            "label": "metaobject.type",
+            "markdownDescription": "Only `type` of `metaobject`.",
+            "body": "metaobject.type"
+          },
+          {
+            "label": "metaobject.updated_at",
+            "markdownDescription": "Only `updated_at` of `metaobject`.",
+            "body": "metaobject.updated_at"
+          },
+          {
+            "label": "metaobject.url",
+            "markdownDescription": "Only `url` of `metaobject`.",
+            "body": "metaobject.url"
+          },
+          {
+            "label": "metaobject_list.entries",
+            "markdownDescription": "Only `entries` of `metaobject_list`.",
+            "body": "metaobject_list.entries"
+          },
+          {
+            "label": "metaobject_list.handle",
+            "markdownDescription": "Only `handle` of `metaobject_list`.",
+            "body": "metaobject_list.handle"
+          },
+          {
+            "label": "metaobject_list.name",
+            "markdownDescription": "Only `name` of `metaobject_list`.",
+            "body": "metaobject_list.name"
+          },
+          {
+            "label": "metaobject_list.pagination",
+            "markdownDescription": "Only `pagination` of `metaobject_list`.",
+            "body": "metaobject_list.pagination"
+          },
+          {
+            "label": "metaobject_list.url",
+            "markdownDescription": "Only `url` of `metaobject_list`.",
+            "body": "metaobject_list.url"
+          },
+          {
             "label": "new_in_your_brands.items",
             "markdownDescription": "Only `items` of `new_in_your_brands`.",
             "body": "new_in_your_brands.items"
@@ -1523,9 +1808,29 @@
             "body": "page.content"
           },
           {
+            "label": "page.created_at",
+            "markdownDescription": "Only `created_at` of `page`.",
+            "body": "page.created_at"
+          },
+          {
+            "label": "page.created_at_display",
+            "markdownDescription": "Only `created_at_display` of `page`.",
+            "body": "page.created_at_display"
+          },
+          {
+            "label": "page.id",
+            "markdownDescription": "Only `id` of `page`.",
+            "body": "page.id"
+          },
+          {
             "label": "page.metafields",
             "markdownDescription": "Only `metafields` of `page`.",
             "body": "page.metafields"
+          },
+          {
+            "label": "page.noindex",
+            "markdownDescription": "Only `noindex` of `page`.",
+            "body": "page.noindex"
           },
           {
             "label": "page.seo_description",
@@ -1543,9 +1848,44 @@
             "body": "page.slug"
           },
           {
+            "label": "page.social_image",
+            "markdownDescription": "Only `social_image` of `page`.",
+            "body": "page.social_image"
+          },
+          {
+            "label": "page.template_handle",
+            "markdownDescription": "Only `template_handle` of `page`.",
+            "body": "page.template_handle"
+          },
+          {
             "label": "page.title",
             "markdownDescription": "Only `title` of `page`.",
             "body": "page.title"
+          },
+          {
+            "label": "page.updated_at",
+            "markdownDescription": "Only `updated_at` of `page`.",
+            "body": "page.updated_at"
+          },
+          {
+            "label": "page.updated_at_display",
+            "markdownDescription": "Only `updated_at_display` of `page`.",
+            "body": "page.updated_at_display"
+          },
+          {
+            "label": "page.url",
+            "markdownDescription": "Only `url` of `page`.",
+            "body": "page.url"
+          },
+          {
+            "label": "pages.has_more",
+            "markdownDescription": "Only `has_more` of `pages`.",
+            "body": "pages.has_more"
+          },
+          {
+            "label": "pages.items",
+            "markdownDescription": "Only `items` of `pages`.",
+            "body": "pages.items"
           },
           {
             "label": "picked_for_you.items",
@@ -1573,9 +1913,19 @@
             "body": "policy.created_at"
           },
           {
-            "label": "policy.created_at_iso",
-            "markdownDescription": "Only `created_at_iso` of `policy`.",
-            "body": "policy.created_at_iso"
+            "label": "policy.created_at_display",
+            "markdownDescription": "Only `created_at_display` of `policy`.",
+            "body": "policy.created_at_display"
+          },
+          {
+            "label": "policy.id",
+            "markdownDescription": "Only `id` of `policy`.",
+            "body": "policy.id"
+          },
+          {
+            "label": "policy.noindex",
+            "markdownDescription": "Only `noindex` of `policy`.",
+            "body": "policy.noindex"
           },
           {
             "label": "policy.seo_description",
@@ -1593,6 +1943,11 @@
             "body": "policy.slug"
           },
           {
+            "label": "policy.social_image",
+            "markdownDescription": "Only `social_image` of `policy`.",
+            "body": "policy.social_image"
+          },
+          {
             "label": "policy.title",
             "markdownDescription": "Only `title` of `policy`.",
             "body": "policy.title"
@@ -1608,9 +1963,14 @@
             "body": "policy.updated_at"
           },
           {
-            "label": "policy.updated_at_iso",
-            "markdownDescription": "Only `updated_at_iso` of `policy`.",
-            "body": "policy.updated_at_iso"
+            "label": "policy.updated_at_display",
+            "markdownDescription": "Only `updated_at_display` of `policy`.",
+            "body": "policy.updated_at_display"
+          },
+          {
+            "label": "policy.url",
+            "markdownDescription": "Only `url` of `policy`.",
+            "body": "policy.url"
           },
           {
             "label": "product.available_for_sale",
@@ -1688,6 +2048,11 @@
             "body": "product.height"
           },
           {
+            "label": "product.hs_code",
+            "markdownDescription": "Only `hs_code` of `product`.",
+            "body": "product.hs_code"
+          },
+          {
             "label": "product.id",
             "markdownDescription": "Only `id` of `product`.",
             "body": "product.id"
@@ -1701,6 +2066,11 @@
             "label": "product.images",
             "markdownDescription": "Only `images` of `product`.",
             "body": "product.images"
+          },
+          {
+            "label": "product.in_carts",
+            "markdownDescription": "Only `in_carts` of `product`.",
+            "body": "product.in_carts"
           },
           {
             "label": "product.inventory_status",
@@ -1733,6 +2103,11 @@
             "body": "product.mpn"
           },
           {
+            "label": "product.needs_app_input",
+            "markdownDescription": "Only `needs_app_input` of `product`.",
+            "body": "product.needs_app_input"
+          },
+          {
             "label": "product.no_manufacturer_identifiers",
             "markdownDescription": "Only `no_manufacturer_identifiers` of `product`.",
             "body": "product.no_manufacturer_identifiers"
@@ -1756,11 +2131,6 @@
             "label": "product.price",
             "markdownDescription": "Only `price` of `product`.",
             "body": "product.price"
-          },
-          {
-            "label": "product.price_note",
-            "markdownDescription": "Only `price_note` of `product`.",
-            "body": "product.price_note"
           },
           {
             "label": "product.price_notes",
@@ -1836,6 +2206,11 @@
             "label": "product.session_state",
             "markdownDescription": "Only `session_state` of `product`.",
             "body": "product.session_state"
+          },
+          {
+            "label": "product.shipping_price",
+            "markdownDescription": "Only `shipping_price` of `product`.",
+            "body": "product.shipping_price"
           },
           {
             "label": "product.short_description",
@@ -1933,6 +2308,11 @@
             "body": "recently_viewed.items"
           },
           {
+            "label": "restock_notifications.email_available",
+            "markdownDescription": "Only `email_available` of `restock_notifications`.",
+            "body": "restock_notifications.email_available"
+          },
+          {
             "label": "restock_notifications.email_input_required",
             "markdownDescription": "Only `email_input_required` of `restock_notifications`.",
             "body": "restock_notifications.email_input_required"
@@ -1953,9 +2333,49 @@
             "body": "restock_notifications.mode"
           },
           {
+            "label": "restock_notifications.phone_available",
+            "markdownDescription": "Only `phone_available` of `restock_notifications`.",
+            "body": "restock_notifications.phone_available"
+          },
+          {
+            "label": "restock_notifications.phone_channels",
+            "markdownDescription": "Only `phone_channels` of `restock_notifications`.",
+            "body": "restock_notifications.phone_channels"
+          },
+          {
+            "label": "restock_notifications.phone_input_required",
+            "markdownDescription": "Only `phone_input_required` of `restock_notifications`.",
+            "body": "restock_notifications.phone_input_required"
+          },
+          {
             "label": "restock_notifications.sms_available",
             "markdownDescription": "Only `sms_available` of `restock_notifications`.",
             "body": "restock_notifications.sms_available"
+          },
+          {
+            "label": "review_photos.enabled",
+            "markdownDescription": "Only `enabled` of `review_photos`.",
+            "body": "review_photos.enabled"
+          },
+          {
+            "label": "review_photos.items",
+            "markdownDescription": "Only `items` of `review_photos`.",
+            "body": "review_photos.items"
+          },
+          {
+            "label": "reviews.can_review",
+            "markdownDescription": "Only `can_review` of `reviews`.",
+            "body": "reviews.can_review"
+          },
+          {
+            "label": "reviews.cannot_review_message",
+            "markdownDescription": "Only `cannot_review_message` of `reviews`.",
+            "body": "reviews.cannot_review_message"
+          },
+          {
+            "label": "reviews.cannot_review_reason",
+            "markdownDescription": "Only `cannot_review_reason` of `reviews`.",
+            "body": "reviews.cannot_review_reason"
           },
           {
             "label": "reviews.enabled",
@@ -2003,6 +2423,31 @@
             "body": "reviews.total"
           },
           {
+            "label": "routes.account_addresses_url",
+            "markdownDescription": "Only `account_addresses_url` of `routes`.",
+            "body": "routes.account_addresses_url"
+          },
+          {
+            "label": "routes.account_details_url",
+            "markdownDescription": "Only `account_details_url` of `routes`.",
+            "body": "routes.account_details_url"
+          },
+          {
+            "label": "routes.account_gift_cards_url",
+            "markdownDescription": "Only `account_gift_cards_url` of `routes`.",
+            "body": "routes.account_gift_cards_url"
+          },
+          {
+            "label": "routes.account_orders_url",
+            "markdownDescription": "Only `account_orders_url` of `routes`.",
+            "body": "routes.account_orders_url"
+          },
+          {
+            "label": "routes.account_store_credit_url",
+            "markdownDescription": "Only `account_store_credit_url` of `routes`.",
+            "body": "routes.account_store_credit_url"
+          },
+          {
             "label": "routes.account_url",
             "markdownDescription": "Only `account_url` of `routes`.",
             "body": "routes.account_url"
@@ -2016,6 +2461,11 @@
             "label": "routes.brands_url",
             "markdownDescription": "Only `brands_url` of `routes`.",
             "body": "routes.brands_url"
+          },
+          {
+            "label": "routes.canonical_url",
+            "markdownDescription": "Only `canonical_url` of `routes`.",
+            "body": "routes.canonical_url"
           },
           {
             "label": "routes.cart_url",
@@ -2098,6 +2548,11 @@
             "body": "shop.checkout_enabled"
           },
           {
+            "label": "shop.contact_email",
+            "markdownDescription": "Only `contact_email` of `shop`.",
+            "body": "shop.contact_email"
+          },
+          {
             "label": "shop.free_shipping",
             "markdownDescription": "Only `free_shipping` of `shop`.",
             "body": "shop.free_shipping"
@@ -2118,9 +2573,29 @@
             "body": "shop.pickup_locations"
           },
           {
+            "label": "shop.predictive_search_enabled",
+            "markdownDescription": "Only `predictive_search_enabled` of `shop`.",
+            "body": "shop.predictive_search_enabled"
+          },
+          {
             "label": "shop.primary_domain",
             "markdownDescription": "Only `primary_domain` of `shop`.",
             "body": "shop.primary_domain"
+          },
+          {
+            "label": "shop.search_enabled",
+            "markdownDescription": "Only `search_enabled` of `shop`.",
+            "body": "shop.search_enabled"
+          },
+          {
+            "label": "shop.timezone",
+            "markdownDescription": "Only `timezone` of `shop`.",
+            "body": "shop.timezone"
+          },
+          {
+            "label": "shop.utc_offset",
+            "markdownDescription": "Only `utc_offset` of `shop`.",
+            "body": "shop.utc_offset"
           },
           {
             "label": "shopping.catalog_notice",
@@ -2193,9 +2668,39 @@
             "body": "store_reviews.total_pages"
           },
           {
+            "label": "storefront.launch_at",
+            "markdownDescription": "Only `launch_at` of `storefront`.",
+            "body": "storefront.launch_at"
+          },
+          {
+            "label": "storefront.launch_at_display",
+            "markdownDescription": "Only `launch_at_display` of `storefront`.",
+            "body": "storefront.launch_at_display"
+          },
+          {
+            "label": "storefront.maintenance_until",
+            "markdownDescription": "Only `maintenance_until` of `storefront`.",
+            "body": "storefront.maintenance_until"
+          },
+          {
+            "label": "storefront.maintenance_until_display",
+            "markdownDescription": "Only `maintenance_until_display` of `storefront`.",
+            "body": "storefront.maintenance_until_display"
+          },
+          {
+            "label": "storefront.owner_login_url",
+            "markdownDescription": "Only `owner_login_url` of `storefront`.",
+            "body": "storefront.owner_login_url"
+          },
+          {
             "label": "vendor.description",
             "markdownDescription": "Only `description` of `vendor`.",
             "body": "vendor.description"
+          },
+          {
+            "label": "vendor.has_children",
+            "markdownDescription": "Only `has_children` of `vendor`.",
+            "body": "vendor.has_children"
           },
           {
             "label": "vendor.id",
@@ -2459,6 +2964,16 @@
               "body": "metafield"
             },
             {
+              "label": "metaobject",
+              "markdownDescription": "One custom content entry of the type named by `metaobject_type` (required). The template reads the entry's fields by key, or nothing if it is a draft or was deleted.",
+              "body": "metaobject"
+            },
+            {
+              "label": "metaobject_list",
+              "markdownDescription": "Pick and order several custom content entries of the type named by `metaobject_type` (required), up to `max` (1 to 50). The template reads a list of the entries.",
+              "body": "metaobject_list"
+            },
+            {
               "label": "number",
               "markdownDescription": "Number input. The template reads a number.",
               "body": "number"
@@ -2502,6 +3017,11 @@
               "label": "range",
               "markdownDescription": "Slider. Needs `min` and `max`; `step` and `unit` are optional. The template reads a number.",
               "body": "range"
+            },
+            {
+              "label": "review",
+              "markdownDescription": "Search and pick one approved product review. The template reads the same fields as an item of `review_photos`, or nothing once the review is no longer approved.",
+              "body": "review"
             },
             {
               "label": "richtext",
@@ -2571,7 +3091,7 @@
         },
         "max": {
           "type": "number",
-          "markdownDescription": "For `range` (required) and `number`: the highest value. For `product_list`, `collection_list` and `product_source`: the most items (12 if not set)."
+          "markdownDescription": "For `range` (required) and `number`: the highest value. For `product_list`, `collection_list` and `product_source`: the most items (12 if not set). For `metaobject_list`: the most entries, 1 to 50."
         },
         "step": {
           "type": "number",
@@ -2583,6 +3103,16 @@
         },
         "visible_if": {
           "$ref": "#/definitions/visibleIf"
+        },
+        "translatable": {
+          "type": "boolean",
+          "markdownDescription": "For `text`, `textarea` and `richtext`: `false` when the value is not words for shoppers but something the theme looks up, such as a coupon code, a custom field key, a menu item name or a file name. It then has the same value in every language and is never offered for translation."
+        },
+        "metaobject_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "patternErrorMessage": "A custom content type handle: a lower-case letter, then up to 63 lower-case letters, digits, underscores or hyphens.",
+          "markdownDescription": "For `metaobject` and `metaobject_list` (required): the handle of a custom content type the theme declares in `config/metaobjects.json`.\n\n[Documentation](https://dev-docs.tringify.com/themes/metaobjects)"
         },
         "owner": {
           "type": "string",
@@ -2652,6 +3182,8 @@
                       "image",
                       "menu",
                       "metafield",
+                      "metaobject",
+                      "metaobject_list",
                       "number",
                       "object",
                       "page",
@@ -2661,6 +3193,7 @@
                       "product_list",
                       "product_source",
                       "range",
+                      "review",
                       "richtext",
                       "select",
                       "text",
@@ -2684,6 +3217,8 @@
                       "Image from the media library. The template reads an image URL; use `image_url`.",
                       "Menu picker. The template reads the menu from `settings.<id>_resolved`.",
                       "Pick one of the store's metafield definitions for the resource named by `owner` (required). The template reads `{namespace, key, handle}`.",
+                      "One custom content entry of the type named by `metaobject_type` (required). The template reads the entry's fields by key, or nothing if it is a draft or was deleted.",
+                      "Pick and order several custom content entries of the type named by `metaobject_type` (required), up to `max` (1 to 50). The template reads a list of the entries.",
                       "Number input. The template reads a number.",
                       "A group of the declared `fields`. The template reads an object of field values.",
                       "Search and pick one page. The template reads the item, or nothing if it was deleted.",
@@ -2693,6 +3228,7 @@
                       "Pick and order several products, up to `max`. The template reads a list of the picked items.",
                       "A live product feed: a category or collection, optionally narrowed to one tag, with an order and a count up to `max`. The template reads `entity`, `url` and `products`.",
                       "Slider. Needs `min` and `max`; `step` and `unit` are optional. The template reads a number.",
+                      "Search and pick one approved product review. The template reads the same fields as an item of `review_photos`, or nothing once the review is no longer approved.",
                       "Rich text editor. The template reads formatted HTML, cleaned of anything unsafe.",
                       "Drop-down. Needs `options`. The template reads the chosen option's `value`.",
                       "Single-line text. The template reads text.",
@@ -2770,6 +3306,123 @@
                     ]
                   },
                   "errorMessage": "Only metafield settings take owner."
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "metaobject"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "metaobject_type"
+                  ],
+                  "properties": {
+                    "default": {
+                      "enum": [
+                        "",
+                        null,
+                        []
+                      ],
+                      "errorMessage": "A custom content setting takes no default: entries belong to each store."
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "type": {
+                      "const": "metaobject_list"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "metaobject_type"
+                  ],
+                  "properties": {
+                    "max": {
+                      "minimum": 1,
+                      "maximum": 50
+                    },
+                    "default": {
+                      "enum": [
+                        "",
+                        null,
+                        []
+                      ],
+                      "errorMessage": "A custom content setting takes no default: entries belong to each store."
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "not": {
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "metaobject",
+                          "metaobject_list"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                },
+                "then": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "metaobject_type"
+                        ]
+                      }
+                    ]
+                  },
+                  "errorMessage": "Only metaobject and metaobject_list settings take metaobject_type."
+                }
+              },
+              {
+                "if": {
+                  "not": {
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "text",
+                          "textarea",
+                          "richtext"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                },
+                "then": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "translatable"
+                        ]
+                      }
+                    ]
+                  },
+                  "errorMessage": "Only text, textarea and richtext settings take translatable."
                 }
               },
               {
@@ -2896,6 +3549,7 @@
             "product_list",
             "product_source",
             "range",
+            "review",
             "richtext",
             "select",
             "text",
@@ -2926,6 +3580,7 @@
             "Pick and order several products, up to `max`. The template reads a list of the picked items.",
             "A live product feed: a category or collection, optionally narrowed to one tag, with an order and a count up to `max`. The template reads `entity`, `url` and `products`.",
             "Slider. Needs `min` and `max`; `step` and `unit` are optional. The template reads a number.",
+            "Search and pick one approved product review. The template reads the same fields as an item of `review_photos`, or nothing once the review is no longer approved.",
             "Rich text editor. The template reads formatted HTML, cleaned of anything unsafe.",
             "Drop-down. Needs `options`. The template reads the chosen option's `value`.",
             "Single-line text. The template reads text.",
@@ -2935,7 +3590,7 @@
             "Search and pick one vendor. The template reads the item, or nothing if it was deleted.",
             "Video from the media library. The template reads a video URL."
           ],
-          "markdownDescription": "The field's control. Any setting type except `metafield` and `point`."
+          "markdownDescription": "The field's control. Any setting type except `metafield`, `point`, `metaobject` and `metaobject_list`."
         },
         "label": {
           "type": "string",
@@ -3000,6 +3655,10 @@
         "icon": {
           "type": "string",
           "description": "For block types: the block's icon in the theme editor."
+        },
+        "info": {
+          "type": "string",
+          "markdownDescription": "Help text shown under the setting, for what the label alone cannot say. Literal text or a key from `locales/<locale>.schema.json` (`fieldInfo`)."
         }
       }
     },

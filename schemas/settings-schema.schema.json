@@ -104,7 +104,7 @@
         },
         "max": {
           "type": "number",
-          "markdownDescription": "For `range` (required) and `number`: the highest value. For `product_list`, `collection_list` and `product_source`: the most items (12 if not set)."
+          "markdownDescription": "For `range` (required) and `number`: the highest value. For `product_list`, `collection_list` and `product_source`: the most items (12 if not set). For `metaobject_list`: the most entries, 1 to 50."
         },
         "step": {
           "type": "number",
@@ -116,6 +116,16 @@
         },
         "visible_if": {
           "$ref": "#/definitions/visibleIf"
+        },
+        "translatable": {
+          "type": "boolean",
+          "markdownDescription": "For `text`, `textarea` and `richtext`: `false` when the value is not words for shoppers but something the theme looks up, such as a coupon code, a custom field key, a menu item name or a file name. It then has the same value in every language and is never offered for translation."
+        },
+        "metaobject_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+          "patternErrorMessage": "A custom content type handle: a lower-case letter, then up to 63 lower-case letters, digits, underscores or hyphens.",
+          "markdownDescription": "For `metaobject` and `metaobject_list` (required): the handle of a custom content type the theme declares in `config/metaobjects.json`.\n\n[Documentation](https://dev-docs.tringify.com/themes/metaobjects)"
         },
         "owner": {
           "type": "string",
@@ -203,6 +213,36 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "text",
+                    "textarea",
+                    "richtext"
+                  ]
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "translatable"
+                  ]
+                }
+              ]
+            },
+            "errorMessage": "Only text, textarea and richtext settings take translatable."
+          }
         }
       ],
       "required": [
@@ -288,6 +328,10 @@
         "icon": {
           "type": "string",
           "description": "For block types: the block's icon in the theme editor."
+        },
+        "info": {
+          "type": "string",
+          "markdownDescription": "Help text shown under the setting, for what the label alone cannot say. Literal text or a key from `locales/<locale>.schema.json` (`fieldInfo`)."
         }
       }
     },
@@ -376,10 +420,9 @@
       "type": "object",
       "required": [
         "id",
-        "op",
-        "from"
+        "op"
       ],
-      "markdownDescription": "Carries stores' saved values when a theme setting is renamed (`rename_setting`, `from` and `to`) or dropped on purpose (`remove_setting`, `from`).",
+      "markdownDescription": "Carries stores' saved values when a theme setting is renamed (`rename_setting`, `from` and `to`) or dropped on purpose (`remove_setting`, `from`), and takes a section the theme no longer ships off stores' pages (`remove_section`, `section`).",
       "properties": {
         "id": {
           "type": "string",
@@ -391,11 +434,13 @@
           "type": "string",
           "enum": [
             "rename_setting",
-            "remove_setting"
+            "remove_setting",
+            "remove_section"
           ],
           "markdownEnumDescriptions": [
             "A setting was renamed in the same scope: `from` to `to`.",
-            "A setting was dropped on purpose: `from` only."
+            "A setting was dropped on purpose: `from` only.",
+            "A section the theme no longer ships: updating a store removes it from the store's pages. `section` only."
           ]
         },
         "from": {
@@ -403,6 +448,12 @@
         },
         "to": {
           "$ref": "#/definitions/themeSettingLocation"
+        },
+        "section": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$",
+          "patternErrorMessage": "A section name: letters, digits, underscores and hyphens.",
+          "description": "remove_section: the name of the section the theme no longer ships."
         }
       },
       "additionalProperties": false,
@@ -420,6 +471,7 @@
           },
           "then": {
             "required": [
+              "from",
               "to"
             ]
           }
@@ -436,16 +488,85 @@
             ]
           },
           "then": {
+            "required": [
+              "from"
+            ],
+            "allOf": [
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "to"
+                      ]
+                    }
+                  ]
+                },
+                "errorMessage": "remove_setting takes only from."
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "remove_section"
+              }
+            },
+            "required": [
+              "op"
+            ]
+          },
+          "then": {
+            "required": [
+              "section"
+            ],
+            "allOf": [
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "from"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "to"
+                      ]
+                    }
+                  ]
+                },
+                "errorMessage": "remove_section takes only section."
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "op": {
+                  "const": "remove_section"
+                }
+              },
+              "required": [
+                "op"
+              ]
+            }
+          },
+          "then": {
             "not": {
               "anyOf": [
                 {
                   "required": [
-                    "to"
+                    "section"
                   ]
                 }
               ]
             },
-            "errorMessage": "remove_setting takes only from."
+            "errorMessage": "section is only for remove_section."
           }
         }
       ]

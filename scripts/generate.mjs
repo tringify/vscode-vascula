@@ -105,6 +105,11 @@ const settingTypeDocs = {
     "Pick one of the store's metafield definitions for the resource named by `owner` (required). The template reads `{namespace, key, handle}`.",
   point:
     "A spot on the image setting named by `image` (required), placed by clicking or dragging. The template reads `x` and `y`, percentages (0–100) of the image's width and height.",
+  metaobject:
+    "One custom content entry of the type named by `metaobject_type` (required). The template reads the entry's fields by key, or nothing if it is a draft or was deleted.",
+  metaobject_list:
+    "Pick and order several custom content entries of the type named by `metaobject_type` (required), up to `max` (1 to 50). The template reads a list of the entries.",
+  review: "Search and pick one approved product review. The template reads the same fields as an item of `review_photos`, or nothing once the review is no longer approved.",
   product_source:
     "A live product feed: a category or collection, optionally narrowed to one tag, with an order and a count up to `max`. The template reads `entity`, `url` and `products`.",
 };
@@ -216,7 +221,7 @@ const fail = (errorMessage) => ({ not: {}, errorMessage });
 const forbid = (keys, errorMessage) => ({ not: { anyOf: keys.map((k) => ({ required: [k] })) }, errorMessage });
 const closed = (advisory) => (advisory ? { additionalProperties: false } : {});
 
-const OBJECT_FIELD_TYPES = contract.setting_types.filter((t) => t !== "metafield" && t !== "point");
+const OBJECT_FIELD_TYPES = contract.setting_types.filter((t) => !["metafield", "point", "metaobject", "metaobject_list"].includes(t));
 const typeSnippets = (types) => types.map((t) => ({ label: t, markdownDescription: settingTypeDocs[t], body: t }));
 
 function editorDef(advisory) {
@@ -228,6 +233,10 @@ function editorDef(advisory) {
       label: { type: "string", description: "The setting's or block's label in the theme editor." },
       group: { type: "string", description: "The editor group the setting appears in, such as content or settings." },
       icon: { type: "string", description: "For block types: the block's icon in the theme editor." },
+      info: {
+        type: "string",
+        markdownDescription: "Help text shown under the setting, for what the label alone cannot say. Literal text or a key from `locales/<locale>.schema.json` (`fieldInfo`).",
+      },
     },
     ...(advisory ? { required: ["label"] } : {}),
     ...closed(advisory),
@@ -284,7 +293,7 @@ function objectFieldDef(advisory) {
       type: {
         type: "string",
         ...enumOf(OBJECT_FIELD_TYPES, (t) => settingTypeDocs[t]),
-        markdownDescription: "The field's control. Any setting type except `metafield` and `point`.",
+        markdownDescription: "The field's control. Any setting type except `metafield`, `point`, `metaobject` and `metaobject_list`.",
       },
       label: { type: "string", description: "The field's editor label." },
       required: { type: "boolean", description: "The merchant must fill the field." },
@@ -297,6 +306,13 @@ function objectFieldDef(advisory) {
   };
 }
 
+// Custom content entries belong to each store, so a theme cannot name one as a default.
+const NO_ENTRY_DEFAULT = { enum: ["", null, []], errorMessage: "A custom content setting takes no default: entries belong to each store." };
+const TRANSLATABLE_RULE = {
+  if: { not: { properties: { type: { enum: ["text", "textarea", "richtext"] } }, required: ["type"] } },
+  then: forbid(["translatable"], "Only text, textarea and richtext settings take translatable."),
+};
+
 // The rules an upload applies to a setting with an `editor` block.
 function editableSettingRules(types) {
   const when = (type, then) => ({ if: { properties: { type: { const: type } }, required: ["type"] }, then });
@@ -308,6 +324,13 @@ function editableSettingRules(types) {
     }),
     when("metafield", { required: ["owner"] }),
     { if: { not: { properties: { type: { const: "metafield" } }, required: ["type"] } }, then: forbid(["owner"], "Only metafield settings take owner.") },
+    when("metaobject", { required: ["metaobject_type"], properties: { default: NO_ENTRY_DEFAULT } }),
+    when("metaobject_list", { required: ["metaobject_type"], properties: { max: { minimum: 1, maximum: 50 }, default: NO_ENTRY_DEFAULT } }),
+    {
+      if: { not: { properties: { type: { enum: ["metaobject", "metaobject_list"] } }, required: ["type"] } },
+      then: forbid(["metaobject_type"], "Only metaobject and metaobject_list settings take metaobject_type."),
+    },
+    TRANSLATABLE_RULE,
     when("point", { required: ["image"], properties: { image: { pattern: "\\S" } } }),
     { if: { not: { properties: { type: { const: "point" } }, required: ["type"] } }, then: forbid(["image"], "Only point settings take image.") },
     when("object", { required: ["fields"], properties: { fields: { minItems: 1 } } }),
@@ -335,11 +358,25 @@ function settingDef(advisory) {
       min: { type: "number", markdownDescription: "For `range` (required) and `number`: the lowest value." },
       max: {
         type: "number",
-        markdownDescription: `For \`range\` (required) and \`number\`: the highest value. For \`product_list\`, \`collection_list\` and \`product_source\`: the most items (${contract.default_resource_list_max} if not set).`,
+        markdownDescription: `For \`range\` (required) and \`number\`: the highest value. For \`product_list\`, \`collection_list\` and \`product_source\`: the most items (${contract.default_resource_list_max} if not set). For \`metaobject_list\`: the most entries, 1 to 50.`,
       },
       step: { type: "number", markdownDescription: "For `range`: the step between values." },
       unit: { type: "string", markdownDescription: "For `range`: the unit shown after the value, such as `px`." },
       visible_if: { $ref: "#/definitions/visibleIf" },
+      translatable: {
+        type: "boolean",
+        markdownDescription:
+          "For `text`, `textarea` and `richtext`: `false` when the value is not words for shoppers but something the theme looks up, such as a coupon code, a custom field key, a menu item name or a file name. It then has the same value in every language and is never offered for translation.",
+      },
+      metaobject_type: {
+        type: "string",
+        pattern: "^[a-z][a-z0-9_-]{0,63}$",
+        patternErrorMessage: "A custom content type handle: a lower-case letter, then up to 63 lower-case letters, digits, underscores or hyphens.",
+        markdownDescription: md(
+          "For `metaobject` and `metaobject_list` (required): the handle of a custom content type the theme declares in `config/metaobjects.json`.",
+          "/themes/metaobjects",
+        ),
+      },
       owner: {
         type: "string",
         ...enumOf(contract.metafield_setting_owners, (o) => `Metafield definitions of ${o === "store" ? "the store" : "a " + o.replace("_", " ")}.`),
@@ -871,26 +908,38 @@ function themeSettingDef() {
       required: ["fields"],
       properties: { fields: { minItems: 1, items: { properties: { key: { pattern: "^[a-z0-9_-]+$" } } } } },
     }),
+    TRANSLATABLE_RULE,
   ];
   return d;
 }
+
+const themeOpDocs = { ...opDocs, remove_section: "A section the theme no longer ships: updating a store removes it from the store's pages. `section` only." };
 
 function themeMigrationDef() {
   const location = { $ref: "#/definitions/themeSettingLocation" };
   return {
     type: "object",
-    required: ["id", "op", "from"],
-    markdownDescription: "Carries stores' saved values when a theme setting is renamed (`rename_setting`, `from` and `to`) or dropped on purpose (`remove_setting`, `from`).",
+    required: ["id", "op"],
+    markdownDescription:
+      "Carries stores' saved values when a theme setting is renamed (`rename_setting`, `from` and `to`) or dropped on purpose (`remove_setting`, `from`), and takes a section the theme no longer ships off stores' pages (`remove_section`, `section`).",
     properties: {
       id: { type: "string", minLength: 1, pattern: "\\S", description: "Unique among the migrations." },
-      op: { type: "string", ...enumOf(["rename_setting", "remove_setting"], (o) => opDocs[o]) },
+      op: { type: "string", ...enumOf(["rename_setting", "remove_setting", "remove_section"], (o) => themeOpDocs[o]) },
       from: location,
       to: location,
+      section: {
+        type: "string",
+        pattern: `^${THEME_BLOCK_NAME}$`,
+        patternErrorMessage: "A section name: letters, digits, underscores and hyphens.",
+        description: "remove_section: the name of the section the theme no longer ships.",
+      },
     },
     additionalProperties: false,
     allOf: [
-      { if: { properties: { op: { const: "rename_setting" } }, required: ["op"] }, then: { required: ["to"] } },
-      { if: { properties: { op: { const: "remove_setting" } }, required: ["op"] }, then: forbid(["to"], "remove_setting takes only from.") },
+      { if: { properties: { op: { const: "rename_setting" } }, required: ["op"] }, then: { required: ["from", "to"] } },
+      { if: { properties: { op: { const: "remove_setting" } }, required: ["op"] }, then: { required: ["from"], allOf: [forbid(["to"], "remove_setting takes only from.")] } },
+      { if: { properties: { op: { const: "remove_section" } }, required: ["op"] }, then: { required: ["section"], allOf: [forbid(["from", "to"], "remove_section takes only section.")] } },
+      { if: { not: { properties: { op: { const: "remove_section" } }, required: ["op"] } }, then: forbid(["section"], "section is only for remove_section.") },
     ],
   };
 }
@@ -1035,6 +1084,8 @@ function checkSchemaFields() {
   const { structs } = contract.schema_fields;
   const problems = [];
   const deref = (doc, s) => (s && s.$ref ? doc.definitions[s.$ref.replace("#/definitions/", "")] : s);
+  // Fields an upload accepts only in config/settings_schema.json, so not in a section schema.
+  const THEME_ONLY = new Set(["Migration.section"]);
   // A field of JSON type "any" takes any value; the schema may narrow it.
   const typed = (t) => t && t.type !== "any";
   // subset: structs the schema deliberately narrows (theme setting migrations take only
@@ -1048,7 +1099,7 @@ function checkSchemaFields() {
     if (!fields) return problems.push(`${where}: no struct ${struct} in the contract's schema_fields`);
     const props = schema.properties || {};
     const names = fields.map((f) => f.name);
-    if (!subset.has(struct)) for (const n of names) if (!(n in props)) problems.push(`${where}: ${struct}.${n} is not in the schema`);
+    if (!subset.has(struct)) for (const n of names) if (!(n in props) && !THEME_ONLY.has(`${struct}.${n}`)) problems.push(`${where}: ${struct}.${n} is not in the schema`);
     for (const n of Object.keys(props)) if (!names.includes(n)) problems.push(`${where}: "${n}" is not a field of ${struct}`);
     for (const f of fields) {
       const p = props[f.name];

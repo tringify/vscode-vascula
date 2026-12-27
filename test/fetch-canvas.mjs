@@ -5,7 +5,7 @@ import { existsSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const CANVAS_COMMIT = "758eb6830f241b89d0efe1d9073d76ec16d87952";
+export const CANVAS_COMMIT = "a454d81bb0c9c4e07f8997f7aa6a168d113ea299";
 const dir = join(dirname(fileURLToPath(import.meta.url)), ".canvas");
 const git = (...args) => execFileSync("git", args, { cwd: dir, stdio: "inherit" });
 
