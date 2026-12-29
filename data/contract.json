@@ -1,5 +1,5 @@
 {
-  "source": "tringify theme contract, theme-tools v0.1.142",
+  "source": "tringify theme contract, theme-tools v0.1.145",
   "schema_version": 3,
   "setting_types": [
     "blog_category",
@@ -27309,6 +27309,8 @@
     ],
     "storefront": [
       "asset_url",
+      "customer_has_tag",
+      "customer_in_group",
       "date",
       "date_passed",
       "days_since",

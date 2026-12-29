@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2
+
+Brings validation, completion and hovers up to date with theme tools v0.1.145.
+
+- **Filters:** `customer_has_tag` and `customer_in_group` show something only to signed-in customers with a tag or in a group.
+
 ## 1.2.1
 
 Brings validation, completion and hovers up to date with theme tools v0.1.142.
